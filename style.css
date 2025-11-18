@@ -1,0 +1,40 @@
+/* ESTILOS CSS CLAVE */
+        body {
+            background-color: #0d1729;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Degradado para títulos clave (Azul intenso a Cian brillante) */
+        .gradient-text {
+            background: linear-gradient(90deg, #3b82f6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-emphasis-color: transparent;
+        }
+
+        /* Degradado para el botón principal (cian brillante) */
+        .gradient-button {
+            background: linear-gradient(90deg, #06b6d4, #22d3ee);
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.4);
+        }
+
+        .gradient-button:hover {
+            background: linear-gradient(90deg, #22d3ee, #06b6d4);
+            box-shadow: 0 6px 20px rgba(6, 182, 212, 0.6);
+        }
+
+        /* Fondo de la cabecera */
+        .header-bg {
+            background-color: #0b1226;
+        }
+
+        /* FONDO TECNOLÓGICO Y ELEGANTE para la sección Hero */
+        .hero-background {
+            /* Patrón sutil de puntos/líneas para el look tecnológico */
+            background-image: radial-gradient(circle at 1px 1px, rgba(59, 130, 246, 0.1) 1px, transparent 0);
+            background-size: 40px 40px;
+            /* Degradado oscuro para que el fondo no sea monótono */
+            background-color: #0d1729;
+        }

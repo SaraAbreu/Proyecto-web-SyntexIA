@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYNTEXIA - Innovación en Inteligencia Artificial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+</head>
+
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYNTAXIA - Innovación en Inteligencia Artificial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        // Definición de colores para Tailwind CSS
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        // Colores principales que replican el look
+                        'dark-bg-primary': '#0d1729', // Fondo principal oscuro, azul marino profundo
+                        'dark-bg-secondary': '#121e33', // Fondo para secciones/tarjetas
+                        'primary-cyan': '#06b6d4', // Cian brillante para acentos
+                        'text-light': '#e2e8f0', // Texto claro
+                        'text-muted': '#94a3b8', // Texto secundario
+                        'header-bg': '#0b1226', // Fondo de la cabecera (ligeramente distinto)
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ESTILOS CSS CLAVE */
+        body {
+            background-color: #0d1729;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Degradado para títulos clave (Azul intenso a Cian brillante) */
+        .gradient-text {
+            background: linear-gradient(90deg, #3b82f6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Degradado para el botón principal (cian brillante) */
+        .gradient-button {
+            background: linear-gradient(90deg, #06b6d4, #22d3ee);
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.4);
+        }
+
+        .gradient-button:hover {
+            background: linear-gradient(90deg, #22d3ee, #06b6d4);
+            box-shadow: 0 6px 20px rgba(6, 182, 212, 0.6);
+        }
+
+        /* Fondo de la cabecera */
+        .header-bg {
+            background-color: #0b1226;
+        }
+
+        /* FONDO TECNOLÓGICO Y ELEGANTE para la sección Hero */
+        .hero-background {
+            /* Patrón sutil de puntos/líneas para el look tecnológico */
+            background-image: radial-gradient(circle at 1px 1px, rgba(59, 130, 246, 0.1) 1px, transparent 0);
+            background-size: 40px 40px;
+            /* Degradado oscuro para que el fondo no sea monótono */
+            background-color: #0d1729;
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuButton = document.getElementById('menuButton');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            if (menuButton && mobileMenu) {
+                menuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+            document.querySelectorAll('#mobileMenu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        });
+    </script>
+</head>
+
+<body class="bg-dark-bg-primary text-text-light">
+
+    <header class="header-bg sticky top-0 z-50 py-4 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#" class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-extrabold text-text-light">SYNTEX<span
+                            class="text-primary-cyan">IA</span></span>
+                    <span
+                        class="ml-4 text-xs uppercase tracking-widest text-text-muted hidden sm:block">Innovación en
+                        Inteligencia Artificial</span>
+                </a>
+
+                <nav class="hidden sm:ml-6 sm:flex sm:space-x-8 items-center">
+                    <a href="#inicio"
+                        class="text-text-muted hover:text-primary-cyan px-3 py-2 text-base font-medium transition duration-200">Inicio</a>
+                    <a href="#servicios"
+                        class="text-text-muted hover:text-primary-cyan px-3 py-2 text-base font-medium transition duration-200">Servicios</a>
+                    <a href="#acerca"
+                        class="text-text-muted hover:text-primary-cyan px-3 py-2 text-base font-medium transition duration-200">Acerca
+                        de</a>
+                    <a href="#contacto-form"
+                        class="text-dark-bg-primary font-semibold py-2.5 px-6 rounded-md text-base transition duration-300 shadow-lg transform hover:scale-[1.03] ml-4 gradient-button">
+                        Hablemos de tu Proyecto
+                    </a>
+                </nav>
+
+                <div class="sm:hidden">
+                    <button id="menuButton" type="button"
+                        class="inline-flex items-center justify-center p-2 rounded-md text-text-muted hover:text-primary-cyan hover:bg-dark-bg-secondary focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-cyan"
+                        aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Abrir menú principal</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="sm:hidden hidden bg-dark-bg-secondary" id="mobileMenu">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#inicio"
+                    class="block text-primary-cyan bg-dark-bg-primary rounded-md py-2 px-3 text-base font-medium">Inicio</a>
+                <a href="#servicios"
+                    class="block text-text-muted hover:bg-dark-bg-primary hover:text-primary-cyan rounded-md py-2 px-3 text-base font-medium">Servicios</a>
+                <a href="#acerca"
+                    class="block text-text-muted hover:bg-dark-bg-primary hover:text-primary-cyan rounded-md py-2 px-3 text-base font-medium">Acerca
+                    de</a>
+                <a href="#contacto-form"
+                    class="block text-dark-bg-primary font-semibold rounded-md py-2 px-3 text-base mt-2 text-center gradient-button">
+                    Hablemos de tu Proyecto
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <section id="inicio" class="text-center py-20 md:py-32 hero-background">
+                <div class="max-w-4xl mx-auto">
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-tight mb-6 gradient-text">
+                        Automatiza Hoy.<br>Lidera Mañana.
+                    </h1>
+                    <p class="text-lg sm:text-xl text-text-muted mb-10 max-w-2xl mx-auto">
+                        Donde la inteligencia artificial se convierte en una aliada accesible y ética para tu negocio.
+                    </p>
+                    <a href="#contacto-form"
+                        class="inline-flex items-center justify-center text-dark-bg-primary font-bold py-3.5 px-8 rounded-md shadow-lg transition duration-300 transform hover:scale-105 gradient-button">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        ¡Comienza Ahora!
+                    </a>
+                </div>
+            </section>
+
+            <div class="border-t border-gray-800 my-20"></div>
+
+            <section id="servicios" class="px-4 sm:px-0">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl sm:text-5xl font-extrabold text-text-light mb-4">Nuestras Soluciones de <span
+                            class="gradient-text">IA Generativa</span></h2>
+                    <p class="text-lg text-text-muted max-w-3xl mx-auto">La convergencia de la automatización, la
+                        comunicación estratégica y la inteligencia artificial para un crecimiento sostenible.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                    <div
+                        class="group bg-dark-bg-secondary p-8 h-full rounded-xl border border-gray-700 hover:border-blue-500 transition duration-300 transform hover:-translate-y-1">
+                        <div
+                            class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18s-3.332.477-4.5 1.253" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-text-light group-hover:text-blue-400 transition">Formación
+                            Transformadora</h3>
+                        <p class="text-text-muted text-sm">
+                            Talleres prácticos donde la IA, la automatización y la comunicación visual se convierten en
+                            herramientas de liderazgo.
+                        </p>
+                        <a href="formacion.html"
+                            class="mt-6 inline-flex items-center text-blue-400 font-semibold group-hover:underline transition duration-200 text-sm">
+                            Explorar &rarr;
+                        </a>
+                    </div>
+
+                    <div
+                        class="group bg-dark-bg-secondary p-8 h-full rounded-xl border border-gray-700 hover:border-yellow-500 transition duration-300 transform hover:-translate-y-1">
+                        <div
+                            class="flex items-center justify-center w-12 h-12 rounded-full bg-yellow-500/20 text-yellow-400 mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 4v-4z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-text-light group-hover:text-yellow-400 transition">
+                            Chatbots y Asistentes</h3>
+                        <p class="text-text-muted text-sm">
+                            Diseñamos asistentes que automatizan procesos sin perder el tono humano, adaptándose a las
+                            necesidades de tu organización.
+                        </p>
+                        <a href="chatbots.html"
+                            class="mt-6 inline-flex items-center text-yellow-400 font-semibold group-hover:underline transition duration-200 text-sm">
+                            Explorar &rarr;
+                        </a>
+                    </div>
+
+                    <div
+                        class="group bg-dark-bg-secondary p-8 h-full rounded-xl border border-gray-700 hover:border-green-500 transition duration-300 transform hover:-translate-y-1">
+                        <div
+                            class="flex items-center justify-center w-12 h-12 rounded-full bg-green-500/20 text-green-400 mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-text-light group-hover:text-green-400 transition">
+                            Automatización de Procesos</h3>
+                        <p class="text-text-muted text-sm">
+                            Automatizamos tareas repetitivas para liberar tiempo, reducir fricción y aumentar la claridad
+                            y eficiencia operativa.
+                        </p>
+                        <a href="automatizacion.html"
+                            class="mt-6 inline-flex items-center text-green-400 font-semibold group-hover:underline transition duration-200 text-sm">
+                            Explorar &rarr;
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <div class="border-t border-gray-800 my-20"></div>
+
+            <section id="acerca" class="p-8 lg:p-12 bg-dark-bg-secondary rounded-3xl border border-gray-700">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="text-sm font-semibold text-primary-cyan uppercase tracking-wider">NUESTRA
+                            FILOSOFÍA</span>
+                        <h2 class="text-4xl sm:text-5xl font-extrabold text-text-light mb-6 mt-2">Cerrando la Brecha
+                            entre Datos y Valor</h2>
+                        <div class="text-lg text-text-muted leading-relaxed space-y-4">
+                            <p>
+                                **SyntexIA** nace para **cerrar la brecha** entre los datos no estructurados y el valor
+                                empresarial. Somos especialistas en la implementación y optimización de soluciones de
+                                Inteligencia Artificial.
+                            </p>
+                            <a href="#"
+                                class="inline-flex items-center justify-center bg-blue-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-blue-700 transition duration-300 mt-4 transform hover:translate-x-1">
+                                Saber más sobre nosotros &rarr;
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hidden lg:block text-center p-8">
+                        <svg class="w-32 h-32 mx-auto text-primary-cyan opacity-80" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M9 3v2m6-2v2M9 19v2m6-2v2M5 10H3m2 4H3m16-4h2m-2 4h2M7 10h6m-6 4h6m4-4h2m-2 4h2m-6-4v2m-2-2h4M9 12h6m-2-4v8m-2-8v8M7 12h2M15 12h2M12 7v10m-2 0h4m-4 0v2m4-2v2" />
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <div class="border-t border-gray-800 my-20"></div>
+
+            <section id="contacto-form" class="mt-12">
+                <div
+                    class="max-w-4xl mx-auto bg-dark-bg-secondary p-10 md:p-12 rounded-3xl border border-gray-700 text-text-light text-center">
+                    <h2 class="text-4xl sm:text-5xl font-extrabold mb-4">Inicia tu <span
+                            class="gradient-text">Transformación Digital</span></h2>
+                    <p class="text-lg text-text-muted mb-8 max-w-2xl mx-auto">Cuéntanos sobre tu proyecto y cómo la IA
+                        puede impulsarte. Te responderemos en menos de 24 horas.</p>
+
+                    <form action="#" method="POST" class="space-y-6 text-left">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="nombre-cta" class="block text-sm font-medium text-text-muted mb-1">Nombre
+                                    Completo</label>
+                                <input type="text" name="nombre" id="nombre-cta" placeholder="Tu Nombre Completo"
+                                    required
+                                    class="mt-1 block w-full bg-dark-bg-primary border border-gray-700 rounded-lg shadow-sm focus:ring-primary-cyan focus:border-primary-cyan p-3 text-text-light transition duration-150">
+                            </div>
+                            <div>
+                                <label for="email-cta" class="block text-sm font-medium text-text-muted mb-1">Email de
+                                    Contacto</label>
+                                <input type="email" name="email" id="email-cta"
+                                    placeholder="Email de Contacto Empresarial" required
+                                    class="mt-1 block w-full bg-dark-bg-primary border border-gray-700 rounded-lg shadow-sm focus:ring-primary-cyan focus:border-primary-cyan p-3 text-text-light transition duration-150">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="mensaje-cta" class="block text-sm font-medium text-text-muted mb-1">Mensaje/Detalles
+                                del Proyecto</label>
+                            <textarea id="mensaje-cta" name="mensaje" rows="4"
+                                placeholder="Brevemente: ¿Cuál es el mayor desafío que buscas resolver con IA?" required
+                                class="mt-1 block w-full bg-dark-bg-primary border border-gray-700 rounded-lg shadow-sm focus:ring-primary-cyan focus:border-primary-cyan p-3 text-text-light transition duration-150"></textarea>
+                        </div>
+                        <div>
+                            <button type="submit"
+                                class="w-full inline-flex items-center justify-center text-dark-bg-primary font-bold py-3.5 px-6 rounded-lg shadow-xl transition duration-300 transform hover:scale-[1.01] gradient-button">
+                                Enviar Solicitud de Consulta
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer id="contacto" class="header-bg text-text-light mt-24 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-10 border-b border-gray-700 pb-10">
+
+                <div class="col-span-2 md:col-span-1">
+                    <span class="text-2xl font-extrabold text-text-light">SYNTEX<span
+                            class="text-primary-cyan">IA</span></span>
+                    <p class="text-sm text-text-muted mt-4 leading-relaxed">
+                        Liderando la consultoría de IA generativa y automatización de procesos para la transformación
+                        digital.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-4 border-l-4 border-primary-cyan pl-3">Servicios Clave</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#servicios"
+                                class="text-text-muted hover:text-primary-cyan transition duration-200">Formación IA</a>
+                        </li>
+                        <li><a href="#servicios"
+                                class="text-text-muted hover:text-primary-cyan transition duration-200">Asistentes
+                                Virtuales</a></li>
+                        <li><a href="#servicios"
+                                class="text-text-muted hover:text-primary-cyan transition duration-200">Automatización
+                                RPA</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-4 border-l-4 border-primary-cyan pl-3">Contáctanos</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="text-text-muted flex items-start">
+                            <svg class="w-5 h-5 text-primary-cyan mr-2 mt-1 flex-shrink-0" fill="currentColor"
+                                viewBox="0 0 20 20">
+                                <path
+                                    d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                                <path
+                                    d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                            </svg>
+                            Email: <a href="mailto:info@syntexia.com" class="hover:text-primary-cyan ml-1">info@syntexia.com</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold mb-4 border-l-4 border-primary-cyan pl-3">Legal</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#"
+                                class="text-text-muted hover:text-primary-cyan transition duration-200">Política de
+                                Privacidad</a></li>
+                        <li><a href="#" class="text-text-muted hover:text-primary-cyan transition duration-200">Términos
+                                de Uso</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="mt-8 text-center text-text-muted text-sm">
+                &copy; 2025 SyntexIA. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
