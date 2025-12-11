@@ -135,7 +135,7 @@
             </div>
         </section>
         <div class="section-divider"></div>
-
+        
         <section id="beneficios" class="section">
             <div class="container">
                 <div class="section__header">
@@ -143,200 +143,447 @@
                         Por qué <span class="text-primary">Elegirnos</span>
                     </h2>
                 </div>
-                <div class="benefits-list__wrapper">
-                    <div class="benefit-item stagger-1">
-                        <div class="benefit-item__icon-container benefit-item--primary">
-                            <span class="benefit-item__icon">🌍</span>
-                        </div>
-                        <div class="benefit-item__content">
-                            <h3 class="benefit-item__title">Accesibilidad Total</h3>
-                            <p>Diseñamos para todos. Nuestras soluciones son inclusivas desde el primer código,
-                                garantizando un acceso sin barreras.</p>
+        
+                <!-- CAROUSEL CONTAINER -->
+                <div class="benefits-carousel reveal">
+                    <!-- Wrapper del carrusel -->
+                    <div class="carousel__wrapper">
+                        <div class="carousel__track" id="benefitsTrack">
+        
+                            <!-- Item 1 -->
+                            <div class="carousel__item benefit-card benefit-card--primary">
+                                <div class="benefit-card__icon">🌍</div>
+                                <h3 class="benefit-card__title">Accesibilidad Total</h3>
+                                <p class="benefit-card__desc">Diseñamos para todos. Nuestras soluciones son inclusivas desde el
+                                    primer código, garantizando un acceso sin barreras.</p>
+                            </div>
+        
+                            <!-- Item 2 -->
+                            <div class="carousel__item benefit-card benefit-card--secondary">
+                                <div class="benefit-card__icon">🧠</div>
+                                <h3 class="benefit-card__title">Eficiencia Humana</h3>
+                                <p class="benefit-card__desc">Aumentamos la productividad sin perder la esencia personal de tu
+                                    marca. La IA trabaja para potenciar a tu equipo.</p>
+                            </div>
+        
+                            <!-- Item 3 -->
+                            <div class="carousel__item benefit-card benefit-card--tertiary">
+                                <div class="benefit-card__icon">🔒</div>
+                                <h3 class="benefit-card__title">Ética y Transparencia</h3>
+                                <p class="benefit-card__desc">Tus datos y los de tus clientes son sagrados. Priorizamos la
+                                    privacidad, la seguridad y la explicación clara de nuestros algoritmos.</p>
+                            </div>
+        
+                            <!-- Item 4 -->
+                            <div class="carousel__item benefit-card benefit-card--quaternary">
+                                <div class="benefit-card__icon">⚙️</div>
+                                <h3 class="benefit-card__title">Personalización ADN</h3>
+                                <p class="benefit-card__desc">No creemos en tallas únicas. Cada solución se adapta al ADN de tu
+                                    organización, asegurando resultados únicos y medibles.</p>
+                            </div>
                         </div>
                     </div>
-
-                    <div class="benefit-item stagger-2">
-                        <div class="benefit-item__icon-container benefit-item--secondary">
-                            <span class="benefit-item__icon">🧠</span>
-                        </div>
-                        <div class="benefit-item__content">
-                            <h3 class="benefit-item__title">Eficiencia Humana</h3>
-                            <p>Aumentamos la productividad sin perder la esencia personal de tu marca. La IA trabaja
-                                para potenciar a tu equipo.</p>
-                        </div>
+        
+                    <!-- Controles de navegación -->
+                    <div class="carousel__controls">
+                        <button class="carousel__btn carousel__btn--prev" id="benefitsPrev" aria-label="Anterior beneficio">
+                            ❮
+                        </button>
+                        <button class="carousel__btn carousel__btn--next" id="benefitsNext" aria-label="Siguiente beneficio">
+                            ❯
+                        </button>
                     </div>
-
-                    <div class="benefit-item stagger-3">
-                        <div class="benefit-item__icon-container benefit-item--tertiary">
-                            <span class="benefit-item__icon">🔒</span>
-                        </div>
-                        <div class="benefit-item__content">
-                            <h3 class="benefit-item__title">Ética y Transparencia</h3>
-                            <p>Tus datos y los de tus clientes son sagrados. Priorizamos la privacidad, la seguridad y
-                                la explicación clara de nuestros algoritmos.</p>
-                        </div>
-                    </div>
-
-                    <div class="benefit-item stagger-4">
-                        <div class="benefit-item__icon-container benefit-item--quaternary">
-                            <span class="benefit-item__icon">⚙️</span>
-                        </div>
-                        <div class="benefit-item__content">
-                            <h3 class="benefit-item__title">Personalización ADN</h3>
-                            <p>No creemos en tallas únicas. Cada solución se adapta al ADN de tu organización,
-                                asegurando resultados únicos y medibles.</p>
-                        </div>
+        
+                    <!-- Indicadores de puntos -->
+                    <div class="carousel__indicators" id="benefitsIndicators">
+                        <button class="indicator active" data-index="0" aria-label="Ir a beneficio 1"></button>
+                        <button class="indicator" data-index="1" aria-label="Ir a beneficio 2"></button>
+                        <button class="indicator" data-index="2" aria-label="Ir a beneficio 3"></button>
+                        <button class="indicator" data-index="3" aria-label="Ir a beneficio 4"></button>
                     </div>
                 </div>
             </div>
         </section>
         <div class="section-divider"></div> 
 
-        <section id="formacion" class="section section--ia-bg">
+        <section id="formacion" class="section section--formacion">
             <div class="container">
-                <div class="split-layout reveal">
+                <div class="workshop-premium reveal">
         
-                    <div class="workshop-info">
-                        <h2 class="section__title">Taller IA: Domina tu <span class="text-primary">Búsqueda de Empleo</span>
-                        </h2>
-                        <p class="workshop-description">
-                            El mercado laboral evoluciona. Aprende a usar la Inteligencia Artificial para potenciar tu
-                            perfil y asegurar tu lugar entre los mejores candidatos.
-                        </p>
+                    <!-- CONTENEDOR PRINCIPAL GLASSMORPHISM -->
+                    <div class="workshop-card glass">
         
-                        <ul class="workshop-benefits">
-                            <li><span class="icon">📄</span> Optimización de CV y Perfil con IA</li>
-                            <li><span class="icon">⚙️</span> Prompt Engineering para Cartas y Seguimiento.</li>
-                            <li><span class="icon">🌟</span> Construcción de tu Marca Personal con IA.</li>
-                            <li><span class="icon">🔍</span> Estrategias avanzadas de búsqueda automatizada</li>
-                        </ul>
+                        <!-- HEADER -->
+                        <div class="workshop-header">
+                            <h2 class="workshop-title">
+                                Taller IA: Domina tu <span class="text-primary">Búsqueda de Empleo</span>
+                            </h2>
+                            <p class="workshop-lead">
+                                El mercado laboral evoluciona. Aprende a usar la Inteligencia Artificial para potenciar tu
+                                perfil y asegurar tu lugar entre los mejores candidatos.
+                            </p>
+                        </div>
         
-                        <a href="#contacto" class="btn btn--primary btn--lg pulse">Inscríbete Ahora</a>
-                    </div>
+                        <!-- CONTENIDO PRINCIPAL -->
+                        <div class="workshop-content">
         
-                    <div class="workshop-visual">
-                        <div class="neon-frame">
-                            <img src="images\pantallaIA.png"
-                                alt="Representación digital de una cabeza en malla neón azul con iconos de datos"
-                                class="frame-image">
+                            <!-- PILLS/TABS INTERACTIVOS -->
+                            <div class="workshop-modules">
+                                <div class="modules-selector">
+                                    <button class="module-pill active" data-module="1">
+                                        <span class="pill-icon">📄</span>
+                                        <span class="pill-text">CV & Perfil</span>
+                                    </button>
+                                    <button class="module-pill" data-module="2">
+                                        <span class="pill-icon">⚙️</span>
+                                        <span class="pill-text">Prompt Engineering</span>
+                                    </button>
+                                    <button class="module-pill" data-module="3">
+                                        <span class="pill-icon">🌟</span>
+                                        <span class="pill-text">Marca Personal</span>
+                                    </button>
+                                    <button class="module-pill" data-module="4">
+                                        <span class="pill-icon">🔍</span>
+                                        <span class="pill-text">Búsqueda Avanzada</span>
+                                    </button>
+                                </div>
         
-                            <p class="frame-caption text-primary">Inteligencia y Datos al servicio de tu crecimiento.</p>
+                                <!-- CONTENIDO DE MÓDULOS -->
+                                <div class="modules-content">
+        
+                                    <div class="module-panel active" id="module-1">
+                                        <h3>Optimización de CV y Perfil con IA</h3>
+                                        <p>Aprende a usar herramientas de IA para mejorar tu CV, LinkedIn y presencia online.
+                                            Optimiza palabras clave, estructura y contenido para destacar ante los reclutadores.
+                                        </p>
+                                        <ul class="module-features">
+                                            <li>✓ Análisis de palabras clave con IA</li>
+                                            <li>✓ Mejora automática de redacción</li>
+                                            <li>✓ Optimización de LinkedIn</li>
+                                            <li>✓ Portfolio digital profesional</li>
+                                        </ul>
+                                    </div>
+        
+                                    <div class="module-panel" id="module-2">
+                                        <h3>Prompt Engineering para Cartas y Seguimiento</h3>
+                                        <p>Domina el arte de comunicarte con IA para crear cartas de presentación, emails de
+                                            seguimiento y propuestas de valor personalizadas y efectivas.</p>
+                                        <ul class="module-features">
+                                            <li>✓ Técnicas avanzadas de prompt engineering</li>
+                                            <li>✓ Generación de cartas personalizadas</li>
+                                            <li>✓ Emails de seguimiento efectivos</li>
+                                            <li>✓ Negociación asistida por IA</li>
+                                        </ul>
+                                    </div>
+        
+                                    <div class="module-panel" id="module-3">
+                                        <h3>Construcción de tu Marca Personal con IA</h3>
+                                        <p>Desarrolla una estrategia de marca personal sólida utilizando IA. Crea contenido,
+                                            posiciónate como experto y atrae oportunidades laborales.</p>
+                                        <ul class="module-features">
+                                            <li>✓ Estrategia de marca personal</li>
+                                            <li>✓ Generación de contenido con IA</li>
+                                            <li>✓ Posicionamiento en redes</li>
+                                            <li>✓ Visibilidad en el mercado laboral</li>
+                                        </ul>
+                                    </div>
+        
+                                    <div class="module-panel" id="module-4">
+                                        <h3>Estrategias Avanzadas de Búsqueda Automatizada</h3>
+                                        <p>Automatiza tu búsqueda de empleo con herramientas de IA. Filtra oportunidades,
+                                            monitorea empresas y recibe alertas personalizadas.</p>
+                                        <ul class="module-features">
+                                            <li>✓ Búsqueda automatizada de ofertas</li>
+                                            <li>✓ Filtros inteligentes</li>
+                                            <li>✓ Monitoreo de empresas target</li>
+                                            <li>✓ Alertas personalizadas</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+        
+                            <!-- STATS -->
+                            <div class="workshop-stats">
+                                <div class="stat">
+                                    <div class="stat-number">4</div>
+                                    <div class="stat-label">Módulos Completos</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-number">12h</div>
+                                    <div class="stat-label">Contenido Premium</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-number">∞</div>
+                                    <div class="stat-label">Acceso de por vida</div>
+                                </div>
+                            </div>
+                        </div>
+        
+                        <!-- FOOTER CON IMAGEN Y CTA -->
+                        <div class="workshop-footer">
+                            <div class="workshop-image">
+                                <div class="image-frame">
+                                    <img src="images\IAanalisis.png" alt="Representación digital de IA en búsqueda de empleo"
+                                        class="frame-image">
+                                    <p class="frame-caption">Inteligencia y Datos al servicio de tu crecimiento.</p>
+                                </div>
+                            </div>
+        
+                            <div class="workshop-cta">
+                                <h3>¿Listo para transformar tu búsqueda?</h3>
+                                <p>Únete a cientos de profesionales que ya están usando IA para conseguir su siguiente
+                                    oportunidad.</p>
+                                <a href="#contacto" class="btn btn--primary btn--lg">Inscríbete Ahora 🚀</a>
+                            </div>
                         </div>
                     </div>
-        
                 </div>
             </div>
         </section>
         <div class="section-divider"></div>
-<section id="politica" class="section">
-    <div class="container">
-        <div class="glass reveal" style="padding: 3rem; text-align: center;">
-            <h2 class="section__title" style="font-size: 2rem;">Nuestro Compromiso con la IA Ética</h2>
-            <p style="max-width: 700px; margin: 0 auto 3rem auto;">
-                En SyntexIA, nos regimos por un código de ética estricto. Nuestro compromiso se basa en estos tres
-                pilares de desarrollo responsable, fundamentales para reescribir el futuro de la tecnología.
-            </p>
-
-            <div class="principles-grid">
-
-                <div class="principle glass">
-                    <span class="principle__number">01</span>
-                    <h3>Transparencia y Explicabilidad</h3>
-                    <p>Aplicamos XAI (Explicabilidad de IA) en cada solución para que sus decisiones sean comprensibles
-                        y auditables[cite: 66]. Priorizamos el consentimiento claro y la honestidad en nuestros
-                        procesos[cite: 179].</p>
-                </div>
-
-                <div class="principle glass">
-                    <span class="principle__number">02</span>
-                    <h3>Diseño Anti-Sesgo y Equidad</h3>
-                    <p>Monitoreamos y mitigamos el sesgo de datos de forma continua para garantizar que nuestros
-                        algoritmos promuevan resultados justos y equitativos, evitando la discriminación[cite: 67].</p>
-                </div>
-
-                <div class="principle glass">
-                    <span class="principle__number">03</span>
-                    <h3>Responsabilidad y Regulación</h3>
-                    <p>Aseguramos la trazabilidad de la IA en procesos sensibles[cite: 179]. Mantenemos el cumplimiento
-                        estricto con la regulación global, incluyendo GDPR y el IA Act[cite: 68], para un desarrollo
-                        responsable.</p>
-                </div>
-            </div>
-
-            <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 3rem;">
-                <a href="politica-privacidad.html" class="btn btn--outline">Política de Privacidad</a>
-                <a href="terminos-condiciones.html" class="btn btn--outline">Términos y Condiciones</a>
-            </div>
-        </div>
-    </div>
-</section>
-        <div class="section-divider"></div>
 
         <section id="contacto" class="section section--contact">
             <div class="container">
-                <div class="contact-wrapper glass reveal">
-                    <div class="contact-info">
-                        <h2 class="section__title">Hablemos de <br>tu Futuro</h2>
-                        <p>¿Listo para dar el siguiente paso? Contáctanos a través de nuestras redes o envíanos un
-                            mensaje directo.</p>
+                <div class="contact-premium reveal">
+        
+                    <!-- HEADER -->
+                    <div class="contact-header">
+                        <h2 class="contact-title">
+                            Hablemos de tu <span class="text-primary">Futuro</span>
+                        </h2>
+                        <p class="contact-subtitle">
+                            ¿Listo para transformar tu organización con IA ética? Contáctanos hoy y descubre cómo podemos
+                            ayudarte.
+                        </p>
                     </div>
-                    <form id="contact-form" class="contact-form">
-                        <div class="form-group">
-                            <label for="name">Nombre</label>
-                            <input type="text" id="name" name="name" required placeholder="Tu nombre">
+        
+                    <!-- MAIN CONTENT -->
+                    <div class="contact-main">
+        
+                        <!-- CONTACT CARD -->
+                        <div class="contact-card glass">
+        
+                            <!-- FORM SECTION -->
+                            <div class="contact-form-section">
+                                <h3 class="form-title">Envíanos tu Mensaje</h3>
+        
+                                <form id="contact-form" class="contact-form">
+                                    <div class="form-group">
+                                        <label for="name">Nombre Completo</label>
+                                        <input type="text" id="name" name="name" required placeholder="Tu nombre">
+                                        <span class="form-focus"></span>
+                                    </div>
+        
+                                    <div class="form-group">
+                                        <label for="email">Email</label>
+                                        <input type="email" id="email" name="email" required placeholder="tu@email.com">
+                                        <span class="form-focus"></span>
+                                    </div>
+        
+                                    <div class="form-group">
+                                        <label for="company">Empresa (Opcional)</label>
+                                        <input type="text" id="company" name="company" placeholder="Tu empresa">
+                                        <span class="form-focus"></span>
+                                    </div>
+        
+                                    <div class="form-group">
+                                        <label for="message">Mensaje</label>
+                                        <textarea id="message" name="message" rows="5" required
+                                            placeholder="Cuéntanos sobre tu proyecto o consulta..."></textarea>
+                                        <span class="form-focus"></span>
+                                    </div>
+        
+                                    <button type="submit" class="btn btn--primary btn--lg btn--submit">
+                                        <span class="btn-text">Enviar Mensaje</span>
+                                        <span class="btn-icon">✉️</span>
+                                    </button>
+                                    <p id="form-status" class="form-status"></p>
+                                </form>
+                            </div>
+        
+                            <!-- DIVIDER -->
+                            <div class="contact-divider"></div>
+        
+                            <!-- CONTACT INFO SECTION -->
+                            <div class="contact-info-section">
+                                <h3 class="info-title">Contacto Directo</h3>
+        
+                                <div class="contact-methods">
+        
+                                    <!-- EMAIL -->
+                                    <div class="contact-method">
+                                        <div class="method-icon">📧</div>
+                                        <div class="method-content">
+                                            <h4>Email</h4>
+                                            <a href="mailto:hola@syntexia.com" class="method-link">syntexia.ai@gmail.com</a>
+                                        </div>
+                                    </div>
+        
+                                    <!-- PHONE -->
+                                    <div class="contact-method">
+                                        <div class="method-icon">📞</div>
+                                        <div class="method-content">
+                                            <h4>Teléfono</h4>
+                                            <a href="tel:+34123456789" class="method-link">+34 624513345</a>
+                                        </div>
+                                    </div>
+        
+                                    <!-- LOCATION -->
+                                    <div class="contact-method">
+                                        <div class="method-icon">📍</div>
+                                        <div class="method-content">
+                                            <h4>Ubicación</h4>
+                                            <p class="method-text">Tenerife, España</p>
+                                        </div>
+                                    </div>
+        
+                                    <!-- AVAILABILITY -->
+                                    <div class="contact-method">
+                                        <div class="method-icon">⏰</div>
+                                        <div class="method-content">
+                                            <h4>Disponibilidad</h4>
+                                            <p class="method-text">Lun - Vie: 9:00 - 15:00</p>
+                                        </div>
+                                    </div>
+                                </div>
+        
+                                <!-- SOCIAL LINKS -->
+                                <div class="contact-social">
+                                    <h4>Síguenos</h4>
+                                    <div class="social-links-contact">
+                                        <a href="https://www.linkedin.com/company/syntexia/" class="social-btn" target="_blank"
+                                            aria-label="LinkedIn">
+                                            <span>in</span>
+                                        </a>
+                                        <a href="https://www.instagram.com/syntexia.ai/" class="social-btn" target="_blank"
+                                            aria-label="Instagram">
+                                            <span>Ins</span>
+                                        </a>
+                                        <a href="https://www.facebook.com/profile.php?id=61580528732238" class="social-btn"
+                                            target="_blank" aria-label="Facebook">
+                                            <span>f</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" required placeholder="tu@email.com">
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Mensaje</label>
-                            <textarea id="message" name="message" rows="4" required
-                                placeholder="¿Cómo podemos ayudarte?"></textarea>
-                        </div>
-                        <button type="submit" class="btn btn--primary btn--block">Enviar Mensaje</button>
-                        <p id="form-status" class="form-status"></p>
-                    </form>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="footer footer--dark">
-    <div class="container footer__grid">
-        
-        <div class="footer__col footer__branding">
-            <a href="index.html" class="logo footer__logo">
-                Syntex<span class="text-primary">IA</span>
-            </a>
-            <p class="footer__claim">
-                Reescribimos el Futuro con IA Ética.
-            </p>
-        </div>
-        
-        <div class="footer__col footer__links">
-            <h3 class="footer__heading">Información Legal</h3>
-            <ul class="footer__list">
-                <li><a href="politica-privacidad.html" class="footer__link">Política de Privacidad</a></li>
-                <li><a href="terminos-condiciones.html" class="footer__link">Términos y Condiciones</a></li>
-                <li><a href="codigo-etica.html" class="footer__link">Código de Ética de IA</a></li>
-            </ul>
-        </div>
-        
-        <div class="footer__col footer__social">
-            <h3 class="footer__heading">Conéctate</h3>
-            <div class="social-links--footer">
-                <a href="https://www.linkedin.com/search/results/all/?heroEntityKey=urn%3Ali%3Aorganization%3A108871567&keywords=SyntexIA%20Consulting&origin=ENTITY_SEARCH_HOME_HISTORY&sid=.E7" class="social-icon-link">LinkedIn</a>
-                <a href="https://www.instagram.com/syntexia.ai/" class="social-icon-link">Instagram</a>
-                <a href="https://www.facebook.com/profile.php?id=61580528732238" class="social-icon-link">Facebook</a>
+    <footer class="footer footer--premium">
+    <!-- BORDE ANIMADO SUPERIOR -->
+    <div class="footer-top-border"></div>
+
+    <!-- NEWSLETTER SECTION -->
+    <div class="footer-newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <div class="newsletter-text">
+                    <h3 class="newsletter-title">Mantente Actualizado</h3>
+                    <p class="newsletter-subtitle">Recibe las últimas tendencias en IA ética y transformación digital</p>
+                </div>
+                <form class="newsletter-form" id="newsletter-form">
+                    <div class="newsletter-input-group">
+                        <input type="email" placeholder="Tu email" required class="newsletter-input">
+                        <button type="submit" class="newsletter-btn">Suscribirse</button>
+                    </div>
+                    <p class="newsletter-message" id="newsletter-message"></p>
+                </form>
             </div>
         </div>
     </div>
-    
-    <div class="footer__copyright">
+
+    <!-- MAIN FOOTER CONTENT -->
+    <div class="footer-main">
         <div class="container">
-            <p>© 2025 SyntexIA.
-                Todos los derechos reservados.</p>
+            <div class="footer-grid">
+
+                <!-- COLUMNA 1: BRANDING -->
+                <div class="footer-column footer-branding">
+                    <a href="index.html" class="footer-logo">
+                        Syntex<span class="text-primary">IA</span>
+                    </a>
+                    <p class="footer-description">
+                        Transformamos organizaciones con Inteligencia Artificial ética, accesible y responsable.
+                    </p>
+                    <div class="footer-trust">
+                        <span class="trust-badge">🔒 Seguridad GDPR</span>
+                        <span class="trust-badge">✅ IA Ética Certificada</span>
+                    </div>
+                </div>
+
+                <!-- COLUMNA 2: SOLUCIONES -->
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Soluciones</h4>
+                    <ul class="footer-links">
+                        <li><a href="#servicios" class="footer-link">Asistentes Virtuales</a></li>
+                        <li><a href="#servicios" class="footer-link">Automatización Ética</a></li>
+                        <li><a href="#servicios" class="footer-link">Formación Corporativa</a></li>
+                        <li><a href="#formacion" class="footer-link">Taller de Empleo</a></li>
+                    </ul>
+                </div>
+
+                <!-- COLUMNA 3: EMPRESA -->
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Empresa</h4>
+                    <ul class="footer-links">
+                        <li><a href="#origen" class="footer-link">Nuestro Origen</a></li>
+                        <li><a href="#beneficios" class="footer-link">Por Qué Elegirnos</a></li>
+                        <li><a href="#contacto" class="footer-link">Contacto</a></li>
+                        <li><a href="#" class="footer-link">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- COLUMNA 4: LEGAL -->
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="politica-privacidad.html" class="footer-link">Política de Privacidad</a></li>
+                        <li><a href="terminos-condiciones.html" class="footer-link">Términos y Condiciones</a></li>
+                        <li><a href="codigo-etica.html" class="footer-link">Código de Ética</a></li>
+                        <li><a href="cookies.html" class="footer-link">Cookies</a></li>
+                    </ul>
+                </div>
+
+                <!-- COLUMNA 5: CONECTA -->
+                <div class="footer-column">
+                    <h4 class="footer-column-title">Conecta</h4>
+                    <div class="footer-social">
+                        <a href="https://www.linkedin.com/company/syntexia/" target="_blank" class="footer-social-link" aria-label="LinkedIn">
+                            <span>in</span>
+                        </a>
+                        <a href="https://www.instagram.com/syntexia.ai/" target="_blank" class="footer-social-link" aria-label="Instagram">
+                            <span>📷</span>
+                        </a>
+                        <a href="https://www.facebook.com/profile.php?id=61580528732238" target="_blank" class="footer-social-link" aria-label="Facebook">
+                            <span>f</span>
+                        </a>
+                    </div>
+                    <p class="footer-email">
+                        <a href="mailto:syntexia.ai@gmail.com" class="footer-email-link">syntexia.ai@gmail.com</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="footer-divider"></div>
+
+    <!-- COPYRIGHT -->
+    <div class="footer-bottom">
+        <div class="container">
+            <div class="footer-bottom-content">
+                <p class="footer-copyright">
+                    © 2025 SyntexIA. Todos los derechos reservados.
+                </p>
+                <p class="footer-tagline">
+                    Reescribimos el Futuro con <span class="text-primary">IA Ética</span>
+                </p>
+            </div>
         </div>
     </div>
 </footer>

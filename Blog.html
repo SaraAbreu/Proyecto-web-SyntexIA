@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Blog de SyntexIA - Últimas noticias, tendencias y análisis sobre Inteligencia Artificial ética">
+    <title>Blog | SyntexIA - Noticias de IA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" /> 
+    <style>
+        .blog-hero {
+            text-align: center;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .blog-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            font-family: var(--font-heading);
+        }
+
+        .blog-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .blog-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            backdrop-filter: blur(10px);
+        }
+
+        .blog-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .blog-card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #5200f5a0 0%, #00e5ff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .blog-card-content {
+            padding: 1.5rem;
+        }
+
+        .blog-date {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .blog-card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .blog-card-excerpt {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .blog-card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0, 229, 255, 0.1);
+        }
+
+        .blog-author {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .blog-read-time {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .blog-link {
+            display: inline-block;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+
+        .blog-link:hover {
+            color: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        .blog-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.2rem;
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            background: transparent;
+            color: var(--text-main);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            color: var(--bg-dark);
+            border-color: var(--primary);
+        }
+
+        @media (max-width: 950px) {
+            .blog-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .blog-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header glass">
+    <div class="container header__inner">
+        <a href="index.html" class="logo">
+            Syntex<span class="text-primary">IA</span>
+        </a>
+        <nav class="nav">
+            <ul class="nav__list">
+                <li><a href="index.html#origen" class="nav__link">Origen</a></li>
+                <li><a href="index.html#servicios" class="nav__link">Servicios</a></li>
+                <li><a href="index.html#beneficios" class="nav__link">Beneficios</a></li>
+                <li><a href="index.html#formacion" class="nav__link">Formación</a></li>
+                <li><a href="index.html#contacto" class="btn btn--primary">📅 Agenda una Reunión</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+    <main class="container">
+        <!-- HERO SECTION -->
+        <section class="blog-hero">
+            <h1 class="blog-title">Blog de <span class="text-primary">SyntexIA</span></h1>
+            <p class="blog-subtitle">Últimas noticias, tendencias y análisis sobre Inteligencia Artificial ética y transformación digital</p>
+        </section>
+
+        <!-- FILTROS -->
+        <div class="blog-filters">
+            <button class="filter-btn active" data-filter="todos">Todos</button>
+            <button class="filter-btn" data-filter="tendencias">📈 Tendencias</button>
+            <button class="filter-btn" data-filter="etica">🔒 Ética en IA</button>
+            <button class="filter-btn" data-filter="formacion">📚 Formación</button>
+            <button class="filter-btn" data-filter="casos">💼 Casos de Uso</button>
+        </div>
+
+        <!-- GRID DE ARTÍCULOS -->
+        <div class="blog-grid">
+            <!-- ARTÍCULO 1 -->
+            <article class="blog-card" data-category="tendencias">
+                <div class="blog-card-image">🤖</div>
+                <div class="blog-card-content">
+                    <div class="blog-date">11 de diciembre, 2025</div>
+                    <h2 class="blog-card-title">La IA Generativa Revoluciona la Creatividad Empresarial</h2>
+                    <p class="blog-card-excerpt">Cómo las herramientas de IA generativa están transformando departamentos de marketing, diseño y contenido en empresas de todos los tamaños.</p>
+                    <div class="blog-card-meta">
+                        <span class="blog-author">Por Sara Abreu</span>
+                        <span class="blog-read-time">5 min</span>
+                    </div>
+                    <a href="#" class="blog-link">Leer más →</a>
+                </div>
+            </article>
+
+            <!-- ARTÍCULO 2 -->
+            <article class="blog-card" data-category="etica">
+                <div class="blog-card-image">⚖️</div>
+                <div class="blog-card-content">
+                    <div class="blog-date">8 de diciembre, 2025</div>
+                    <h2 class="blog-card-title">Regulación de IA en Europa: Lo que debes saber</h2>
+                    <p class="blog-card-excerpt">Análisis profundo de la Ley de IA de la UE, sus implicaciones para empresas y cómo cumplir con los nuevos estándares de transparencia.</p>
+                    <div class="blog-card-meta">
+                        <span class="blog-author">Por David García</span>
+                        <span class="blog-read-time">8 min</span>
+                    </div>
+                    <a href="#" class="blog-link">Leer más →</a>
+                </div>
+            </article>
+
+            <!-- ARTÍCULO 3 -->
+            <article class="blog-card" data-category="formacion">
+                <div class="blog-card-image">📚</div>
+                <div class="blog-card-content">
+                    <div class="blog-date">5 de diciembre, 2025</div>
+                    <h2 class="blog-card-title">Roadmap de Aprendizaje: De Cero a Ingeniero de IA</h2>
+                    <p class="blog-card-excerpt">Guía completa paso a paso para aprender Machine Learning, desde conceptos básicos hasta proyectos avanzados en 6 meses.</p>
+                    <div class="blog-card-meta">
+                        <span class="blog-author">Por María López</span>
+                        <span class="blog-read-time">10 min</span>
+                    </div>
+                    <a href="#" class="blog-link">Leer más →</a>
+                </div>
+            </article>
+
+            <!-- ARTÍCULO 4 -->
+            <article class="blog-card" data-category="casos">
+                <div class="blog-card-image">💼</div>
+                <div class="blog-card-content">
+                    <div class="blog-date">2 de diciembre, 2025</div>
+                    <h2 class="blog-card-title">Caso de Éxito: Cómo una PYME Aumentó Ventas 35% con IA</h2>
+                    <p class="blog-card-excerpt">Descubre cómo una pequeña empresa de manufactura utilizó chatbots de IA para mejorar servicio al cliente y generar más leads.</p>
+                    <div class="blog-card-meta">
+                        <span class="blog-author">Por Carlos Rodríguez</span>
+                        <span class="blog-read-time">6 min</span>
+                    </div>
+                    <a href="#" class="blog-link">Leer más →</a>
+                </div>
+            </article>
+
+            <!-- ARTÍCULO 5 -->
+            <article class="blog-card" data-category="tendencias">
+                <div class="blog-card-image">🧠</div>
+                <div class="blog-card-content">
+                    <div class="blog-date">29 de noviembre, 2025</div>
+                    <h2 class="blog-card-title">Multimodal AI: El Futuro de Interfaces Inteligentes</h2>
+                    <p class="blog-card-excerpt">Exploramos cómo la IA multimodal (texto, imagen, audio, video) está redefiniendo la manera en que interactuamos con máquinas.</p>
+                    <div class="blog-card-meta">
+                        <span class="blog-author">Por Elena Martínez</span>
+                        <span class="blog-read-time">7 min</span>
+                    </div>
+                    <a href="#" class="blog-link">Leer más →</a>
+                </div>
+            </article>
+
+            <!-- ARTÍCULO 6 -->
+            <article class="blog-card" data-category="etica">
+                <div class="blog-card-image">🛡️</div>
+                <div class="blog-card-content">
+                    <div class="blog-date">26 de noviembre, 2025</div>
+                    <h2 class="blog-card-title">Sesgos Algorítmicos: Detección y Mitigación</h2>
+                    <p class="blog-card-excerpt">Cómo identificar, medir y eliminar sesgos en modelos de IA para garantizar equidad y evitar discriminación accidental.</p>
+                    <div class="blog-card-meta">
+                        <span class="blog-author">Por Juan Pérez</span>
+                        <span class="blog-read-time">9 min</span>
+                    </div>
+                    <a href="#" class="blog-link">Leer más →</a>
+                </div>
+            </article>
+
+            <!-- ARTÍCULO 7 -->
+            <article class="blog-card" data-category="formacion">
+                <div class="blog-card-image">💻</div>
+                <div class="blog-card-content">
+                    <div class="blog-date">23 de noviembre, 2025</div>
+                    <h2 class="blog-card-title">Herramientas Open Source para Machine Learning en 2025</h2>
+                    <p class="blog-card-excerpt">Reseña de las mejores librerías y frameworks open source: TensorFlow, PyTorch, Scikit-learn y nuevas herramientas emergentes.</p>
+                    <div class="blog-card-meta">
+                        <span class="blog-author">Por Alex Hernández</span>
+                        <span class="blog-read-time">8 min</span>
+                    </div>
+                    <a href="#" class="blog-link">Leer más →</a>
+                </div>
+            </article>
+
+            <!-- ARTÍCULO 8 -->
+            <article class="blog-card" data-category="casos">
+                <div class="blog-card-image">🏥</div>
+                <div class="blog-card-content">
+                    <div class="blog-date">20 de noviembre, 2025</div>
+                    <h2 class="blog-card-title">IA en Salud: Diagnóstico Médico Más Preciso</h2>
+                    <p class="blog-card-excerpt">Cómo hospitales líderes en Europa usan IA para detectar enfermedades con mayor precisión y reducir tiempos de diagnóstico.</p>
+                    <div class="blog-card-meta">
+                        <span class="blog-author">Por Dr. José López</span>
+                        <span class="blog-read-time">7 min</span>
+                    </div>
+                    <a href="#" class="blog-link">Leer más →</a>
+                </div>
+            </article>
+
+            <!-- ARTÍCULO 9 -->
+            <article class="blog-card" data-category="tendencias">
+                <div class="blog-card-image">🌍</div>
+                <div class="blog-card-content">
+                    <div class="blog-date">17 de noviembre, 2025</div>
+                    <h2 class="blog-card-title">Sostenibilidad en IA: Reducción del Carbono Digital</h2>
+                    <p class="blog-card-excerpt">El coste ambiental del entrenamiento de IA gigantes y cómo construir modelos más eficientes y ecológicos.</p>
+                    <div class="blog-card-meta">
+                        <span class="blog-author">Por Patricia Green</span>
+                        <span class="blog-read-time">6 min</span>
+                    </div>
+                    <a href="#" class="blog-link">Leer más →</a>
+                </div>
+            </article>
+        </div>
+
+        <!-- NEWSLETTER SECTION -->
+        <section style="background: linear-gradient(135deg, rgba(82, 0, 245, 0.1) 0%, rgba(0, 229, 255, 0.1) 100%); padding: 3rem; border-radius: 12px; border: 1px solid rgba(0, 229, 255, 0.2); text-align: center; margin: 3rem 0;">
+            <h2 style="color: var(--text-main); font-size: 1.8rem; margin-bottom: 1rem;">Suscríbete a Nuestro Newsletter</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Recibe las últimas noticias sobre IA ética directamente en tu inbox</p>
+            <form style="display: flex; gap: 1rem; max-width: 500px; margin: 0 auto; flex-wrap: wrap;">
+                <input type="email" placeholder="Tu email" required style="flex: 1; padding: 0.8rem; background: rgba(255, 255, 255, 0.1); border: 1px solid var(--primary); border-radius: 6px; color: var(--text-main);">
+                <button type="submit" class="btn btn--primary">Suscribirse</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer footer--premium">
+        <div class="footer-top-border"></div>
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-column footer-branding">
+                        <a href="index.html" class="footer-logo">Syntex<span class="text-primary">IA</span></a>
+                        <p class="footer-description">Transformamos organizaciones con Inteligencia Artificial ética, accesible y responsable.</p>
+                        <div class="footer-trust">
+                            <span class="trust-badge">🔒 Seguridad GDPR</span>
+                            <span class="trust-badge">✅ IA Ética Certificada</span>
+                        </div>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Soluciones</h4>
+                        <ul class="footer-links">
+                            <li><a href="index.html#servicios" class="footer-link">Asistentes Virtuales</a></li>
+                            <li><a href="index.html#servicios" class="footer-link">Automatización Ética</a></li>
+                            <li><a href="index.html#formacion" class="footer-link">Formación Corporativa</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Empresa</h4>
+                        <ul class="footer-links">
+                            <li><a href="index.html#origen" class="footer-link">Nuestro Origen</a></li>
+                            <li><a href="index.html#beneficios" class="footer-link">Por Qué Elegirnos</a></li>
+                            <li><a href="index.html#contacto" class="footer-link">Contacto</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Legal</h4>
+                        <ul class="footer-links">
+                            <li><a href="politica-privacidad.html" class="footer-link">Política de Privacidad</a></li>
+                            <li><a href="terminos-condiciones.html" class="footer-link">Términos y Condiciones</a></li>
+                            <li><a href="codigo-etica.html" class="footer-link">Código de Ética</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Conecta</h4>
+                        <div class="footer-social">
+                            <a href="https://www.linkedin.com/company/syntexia/" target="_blank" class="footer-social-link" aria-label="LinkedIn"><span>in</span></a>
+                            <a href="https://www.instagram.com/syntexia.ai/" target="_blank" class="footer-social-link" aria-label="Instagram"><span>📷</span></a>
+                            <a href="https://www.facebook.com/profile.php?id=61580528732238" target="_blank" class="footer-social-link" aria-label="Facebook"><span>f</span></a>
+                        </div>
+                        <p class="footer-email"><a href="mailto:syntexia.ai@gmail.com" class="footer-email-link">syntexia.ai@gmail.com</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <p class="footer-copyright">© 2025 SyntexIA. Todos los derechos reservados.</p>
+                    <p class="footer-tagline">Reescribimos el Futuro con <span class="text-primary">IA Ética</span></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FILTROS DE BLOG
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const category = btn.getAttribute('data-filter');
+                
+                // Actualizar botones activos
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Filtrar artículos
+                document.querySelectorAll('.blog-card').forEach(card => {
+                    if (category === 'todos' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'block';
+                        setTimeout(() => card.style.opacity = '1', 10);
+                    } else {
+                        card.style.opacity = '0';
+                        setTimeout(() => card.style.display = 'none', 300);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -250,3 +250,176 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+document.querySelector('.js-toggle-origen')?.addEventListener('click', function(e) {
+    e.preventDefault();
+    const content = document.querySelector('.js-origen-content');
+    content.classList.toggle('visible');
+    this.textContent = content.classList.contains('visible') 
+        ? '🌐 Cerrar historia ✕' 
+        : '🌐 Conoce nuestro origen';
+});
+/* =========================================
+    BENEFITS CAROUSEL FUNCTIONALITY
+    ========================================= */
+
+document.addEventListener('DOMContentLoaded', () => {
+    const track = document.getElementById('benefitsTrack');
+    const prevBtn = document.getElementById('benefitsPrev');
+    const nextBtn = document.getElementById('benefitsNext');
+    const indicators = document.querySelectorAll('#benefitsIndicators .indicator');
+    
+    if (!track) return;
+
+    let currentIndex = 0;
+    const totalItems = document.querySelectorAll('.carousel__item').length;
+    const itemWidth = 100; // porcentaje
+
+    function updateCarousel() {
+        // Actualizar posición del track
+        const offset = -currentIndex * itemWidth;
+        track.style.transform = `translateX(${offset}%)`;
+
+        // Actualizar indicadores
+        indicators.forEach((indicator, index) => {
+            indicator.classList.toggle('active', index === currentIndex);
+        });
+    }
+
+    function nextSlide() {
+        currentIndex = (currentIndex + 1) % totalItems;
+        updateCarousel();
+    }
+
+    function prevSlide() {
+        currentIndex = (currentIndex - 1 + totalItems) % totalItems;
+        updateCarousel();
+    }
+
+    // Event listeners para botones
+    if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+    if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+
+    // Event listeners para indicadores
+    indicators.forEach((indicator) => {
+        indicator.addEventListener('click', (e) => {
+            currentIndex = parseInt(e.target.getAttribute('data-index'));
+            updateCarousel();
+        });
+    });
+
+    // Auto-slide cada 6 segundos (opcional)
+    // setInterval(nextSlide, 6000);
+});
+/* =========================================
+    WORKSHOP MODULES INTERACTIVITY
+    ========================================= */
+
+document.addEventListener('DOMContentLoaded', () => {
+    const modulePills = document.querySelectorAll('.module-pill');
+    const modulePanels = document.querySelectorAll('.module-panel');
+
+    if (modulePills.length === 0) return;
+
+    modulePills.forEach(pill => {
+        pill.addEventListener('click', (e) => {
+            const moduleNum = pill.getAttribute('data-module');
+            
+            // Remover clase active de todos los pills
+            modulePills.forEach(p => p.classList.remove('active'));
+            
+            // Remover clase active de todos los panels
+            modulePanels.forEach(panel => panel.classList.remove('active'));
+            
+            // Agregar clase active al pill y panel seleccionado
+            pill.classList.add('active');
+            const targetPanel = document.getElementById(`module-${moduleNum}`);
+            if (targetPanel) {
+                targetPanel.classList.add('active');
+            }
+        });
+    });
+});
+/* =========================================
+    NEWSLETTER FORM - VALIDATION
+    ========================================= */
+
+document.addEventListener('DOMContentLoaded', () => {
+    const newsletterForm = document.getElementById('newsletter-form');
+    const newsletterMessage = document.getElementById('newsletter-message');
+
+    if (!newsletterForm) return;
+
+    newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const emailInput = newsletterForm.querySelector('.newsletter-input');
+        const email = emailInput.value.trim();
+
+        // Validar email
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            showNewsletterMessage('Por favor ingresa un email válido.', 'error');
+            return;
+        }
+
+        // Simular envío
+        const btn = newsletterForm.querySelector('.newsletter-btn');
+        const originalText = btn.textContent;
+
+        btn.disabled = true;
+        btn.textContent = 'Suscribiendo...';
+
+        setTimeout(() => {
+            showNewsletterMessage('¡Suscripción exitosa! Revisa tu email para confirmar.', 'success');
+            emailInput.value = '';
+            btn.disabled = false;
+            btn.textContent = originalText;
+
+            // Limpiar mensaje después de 5 segundos
+            setTimeout(() => {
+                newsletterMessage.classList.remove('show');
+            }, 5000);
+        }, 1500);
+    });
+
+    function showNewsletterMessage(message, type) {
+        newsletterMessage.textContent = message;
+        newsletterMessage.className = `newsletter-message show ${type}`;
+    }
+});
+// =========================================
+//    SMOOTH SCROLL FOR INTERNAL LINKS
+// =========================================
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Obtener todos los enlaces internos (que comienzan con #)
+    const internalLinks = document.querySelectorAll('a[href^="#"]');
+
+    internalLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            
+            // Ignorar enlaces vacíos o que apunten a #
+            if (href === '#' || href === '') {
+                return;
+            }
+
+            e.preventDefault();
+
+            // Obtener el elemento objetivo
+            const targetId = href.substring(1);
+            const targetElement = document.getElementById(targetId);
+
+            if (targetElement) {
+                // Hacer scroll suave al elemento
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+
+                // Opcional: actualizar la URL del navegador
+                window.history.pushState(null, null, href);
+            }
+        });
+    });
+});
