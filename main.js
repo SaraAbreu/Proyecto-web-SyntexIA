@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 1. TYPING EFFECT
     const typingElement = document.getElementById('typing-text');
-    const textToType = "Donde la inteligencia artificial se convierte en una aliada accesible y ética";
+    const textToType = "Inteligencia Artificial con Alma Humana";
     const cursor = document.querySelector('.cursor');
 
     // Check for reduced motion preference
@@ -152,4 +152,101 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+});
+const phrases = [
+  "Creamos soluciones que empoderan, no excluyen.",
+  "La IA que respeta tu identidad.",
+  "Tecnología con propósito humano."
+];
+let index = 0;
+setInterval(() => {
+  document.querySelector(".hero__subtitle").textContent = phrases[index];
+  index = (index + 1) % phrases.length;
+}, 5000);
+// =========================================
+//    NEURAL NETWORK BACKGROUND ANIMATION
+// =========================================
+document.addEventListener('DOMContentLoaded', () => {
+    const nodes = document.querySelectorAll('.js-network-node');
+
+    if (nodes.length === 0) return;
+
+    // 1. Configuración Inicial de Posición
+    nodes.forEach(node => {
+        const x = node.getAttribute('data-x');
+        const y = node.getAttribute('data-y');
+        // Usamos translate para el movimiento sutil posterior
+        node.style.left = `${x}%`;
+        node.style.top = `${y}%`;
+        node.style.transform = 'translate(0, 0)';
+    });
+
+    // 2. Función para el Movimiento Sutil de los Nodos
+    function moveNodes() {
+        nodes.forEach(node => {
+            // Genera un movimiento sutil y aleatorio (-10px a 10px)
+            const offsetX = (Math.random() - 0.5) * 20; 
+            const offsetY = (Math.random() - 0.5) * 20;
+            
+            node.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+        });
+    }
+
+    // Mover nodos cada 4 segundos
+    setInterval(moveNodes, 4000);
+    moveNodes(); // Llamada inicial
+
+    // 3. Función para el Parpadeo (Pulse)
+    function pulseRandomNode() {
+        // Quita la clase de todos los nodos primero
+        nodes.forEach(node => node.classList.remove('pulsing'));
+
+        // Selecciona un nodo aleatorio
+        const randomIndex = Math.floor(Math.random() * nodes.length);
+        const randomNode = nodes[randomIndex];
+
+        // Aplica el efecto de parpadeo (usa la clase pulse en CSS)
+        randomNode.classList.add('pulsing');
+        
+        // Quita la clase después de un breve periodo para que parezca un flash
+        setTimeout(() => {
+            randomNode.classList.remove('pulsing');
+        }, 500); // El pulso dura 500ms
+    }
+
+    // Iniciar el parpadeo cada 2 segundos
+    setInterval(pulseRandomNode, 2000);
+});
+// =========================================
+//    REVELAR CONTENIDO DE ORIGEN (TOGGLE)
+// =========================================
+document.addEventListener('DOMContentLoaded', () => {
+    const toggleButton = document.querySelector('.js-toggle-origen');
+    const contentToToggle = document.querySelector('.js-origen-content');
+
+    if (toggleButton && contentToToggle) {
+        // 1. Ocultar el contenido al inicio
+        contentToToggle.classList.add('hidden');
+        
+        toggleButton.addEventListener('click', (e) => {
+            e.preventDefault(); // Evita que el enlace salte a una URL
+
+            if (contentToToggle.classList.contains('hidden')) {
+                // Revelar contenido
+                contentToToggle.classList.remove('hidden');
+                contentToToggle.classList.add('visible-content');
+                toggleButton.innerHTML = 'Cerrar historia 🔼'; // Cambiar texto del botón
+            } else {
+                // Ocultar contenido
+                contentToToggle.classList.remove('visible-content');
+                contentToToggle.classList.add('hidden');
+                toggleButton.innerHTML = '🌐 Conoce nuestro origen'; // Restaurar texto del botón
+
+                // Pequeño timeout para manejar la animación
+                setTimeout(() => {
+                    contentToToggle.classList.add('hidden');
+                }, 500);
+            }
+        });
+    }
 });

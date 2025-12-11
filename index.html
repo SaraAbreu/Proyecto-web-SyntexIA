@@ -16,7 +16,6 @@
 
 <body>
 
-    <!-- Navigation -->
     <header class="header glass">
         <div class="container header__inner">
             <a href="#" class="logo">
@@ -24,54 +23,255 @@
             </a>
             <nav class="nav">
                 <ul class="nav__list">
+                    <li><a href="#origen" class="nav__link">Origen</a></li>
                     <li><a href="#servicios" class="nav__link">Servicios</a></li>
+                    <li><a href="#beneficios" class="nav__link">Beneficios</a></li>
                     <li><a href="#formacion" class="nav__link">Formación</a></li>
-                    <li><a href="#principios" class="nav__link">Principios</a></li>
-                    <li><a href="#contacto" class="btn btn--primary">Contacto</a></li>
+                    <li><a href="#contacto" class="btn btn--primary">📅 Agenda una Reunión</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
     <main>
-        <!-- Hero Section -->
-        <section id="inicio" class="hero">
-            <div class="hero__bg">
-                <!-- Fallback image or video can go here -->
-                <video autoplay loop muted playsinline class="hero__video">
-                    <source src="video/7891_Particles_Particle_1920x1080.mp4" type="video/mp4">
-                </video>
-                <div class="hero__overlay"></div>
+       <section id="inicio" class="hero">
+        <video autoplay loop muted playsinline class="background-video">
+            <source src="video\7891_Particles_Particle_1920x1080.mp4" type="video/mp4">
+            Tu navegador no soporta el elemento de video.
+        </video>
+        <div class="hero__overlay"></div>
+        
+        <div class="hero__content reveal visible">
+            <!-- Título principal -->
+            <h1 class="hero__title">
+                Reescribimos el Futuro con
+                <span class="text-primary text-glitch">
+                    IA Ética
+                </span>
+            </h1>
+            
+            <!-- Subtítulo dinámico con mensaje de valor -->
+            <p class="hero__subtitle">
+                <span id="dynamic-subtitle-prefix">Creamos soluciones que </span>
+                <span id="dynamic-subtitle" class="text-neon">empoderan, no excluyen.</span>
+            </p>
+            
+            <!-- Botones de acción principales -->
+            <div class="hero__actions">
+                <!-- Botón secundario para exploración -->
+                <a href="#servicios" class="btn btn--tech btn--outline mt-3">
+                    Explora Nuestros Servicios 🚀
+                </a>
             </div>
-            <div class="container hero__content">
-                <h1 class="hero__title">
-                    <span id="typing-text"></span><span class="cursor">|</span>
-                </h1>
-                <p class="hero__subtitle reveal">
-                    Transformamos tu negocio con tecnología que entiende a las personas.
-                </p>
-                <div class="hero__actions reveal stagger-1">
-                    <div class="principles-grid reveal stagger-1">
-                        <div class="principle">
-                            <span class="principle__number">01</span>
-                            <h3>Ética</h3>
-                            <p>La tecnología debe servir a la humanidad, no reemplazarla.</p>
-                        </div>
-                        <div class="principle">
-                            <span class="principle__number">02</span>
-                            <h3>Accesibilidad</h3>
-                            <p>Democratizamos el acceso a herramientas avanzadas.</p>
-                        </div>
-                        <div class="principle">
-                            <span class="principle__number">03</span>
-                            <h3>Transparencia</h3>
-                            <p>Cajas blancas, no cajas negras. Entiende cómo funciona tu IA.</p>
+
+        </div>
+    </section>
+        <div class="section-divider"></div>
+
+        <section id="origen" class="section section--origen reveal">
+            <div class="container origin-content-wrapper">
+
+                <div class="origen__center-content">
+                    <div class="origen__texto glass glass--origen stagger-1">
+                        <h2 class="origen__pregunta">
+                            La IA no es solo código. Es reflejo, decisión, y posibilidad. ¿Qué futuro elegimos construir?
+                        </h2>
+                        <a href="#" class="btn btn--tech btn--neon js-toggle-origen">🌐 Conoce nuestro origen</a>
+                        <div class="origen__historia js-origen-content hidden">
+                            <p style="margin-top: 2rem; font-size: 1.1rem; color: var(--text-muted);">
+                                Nuestra historia comenzó con una disrupción: la necesidad de humanizar la Inteligencia
+                                Artificial. No buscamos solo la eficiencia, sino sistemas que reflejen la diversidad y
+                                promuevan un impacto positivo y accesible para todos. Creemos firmemente que el futuro
+                                digital debe ser inclusivo o no será.
+                            </p>
                         </div>
                     </div>
                 </div>
+
+            </div>
+            <div class="neural-network-bg">
+                <div class="node js-network-node" data-x="30" data-y="20" style="--delay: 1;"></div>
+                <div class="node js-network-node" data-x="60" data-y="50" style="--delay: 3;"></div>
+                <div class="node js-network-node" data-x="40" data-y="70" style="--delay: 5;"></div>
+                <div class="node js-network-node" data-x="70" data-y="10" style="--delay: 2;"></div>
+                <div class="node js-network-node" data-x="15" data-y="80" style="--delay: 4;"></div>
+
+            </div>
         </section>
 
-        <!-- Contact Section -->
+
+        <div class="section-divider"></div>
+
+        <section id="servicios" class="section section--alt">
+            <div class="container">
+                <div class="section__header">
+                    <h2 class="section__title">Nuestro <span class="text-primary">Servicios</span></h2>
+                    <p class="section__subtitle">
+                        Transformamos tu operación con soluciones de IA éticas, desde asistentes automatizados hasta
+                        formación
+                        especializada.
+                    </p>
+                </div>
+                <div class="grid grid--4 reveal stagger-1" style="display: grid; gap: 3rem;">
+                    <div class="card card--primary service-module">
+                        <div class="card__icon">🤖</div>
+                        <h3 class="card__title">Asistentes Virtuales</h3>
+                        <p class="card__desc">Implementación de LLMs y Chatbots éticos y altamente especializados.</p>
+                    </div>
+                    <div class="card card--secondary service-module">
+                        <div class="card__icon">⚡</div>
+                        <h3 class="card__title">Automatización Ética</h3>
+                        <p class="card__desc">Optimizamos flujos de trabajo con R.P.A. y scripts basados en criterios
+                            inclusivos.</p>
+                    </div>
+                    <div class="card card--tertiary service-module">
+                        <div class="card__icon">🎓</div>
+                        <h3 class="card__title">Formación Corporativa</h3>
+                        <p class="card__desc">Talleres y cursos internos para equipos en IA Responsable y Herramientas
+                            clave.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="section-divider"></div>
+
+        <section id="beneficios" class="section">
+            <div class="container">
+                <div class="section__header">
+                    <h2 class="section__title">
+                        Por qué <span class="text-primary">Elegirnos</span>
+                    </h2>
+                </div>
+                <div class="benefits-list__wrapper">
+                    <div class="benefit-item stagger-1">
+                        <div class="benefit-item__icon-container benefit-item--primary">
+                            <span class="benefit-item__icon">🌍</span>
+                        </div>
+                        <div class="benefit-item__content">
+                            <h3 class="benefit-item__title">Accesibilidad Total</h3>
+                            <p>Diseñamos para todos. Nuestras soluciones son inclusivas desde el primer código,
+                                garantizando un acceso sin barreras.</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item stagger-2">
+                        <div class="benefit-item__icon-container benefit-item--secondary">
+                            <span class="benefit-item__icon">🧠</span>
+                        </div>
+                        <div class="benefit-item__content">
+                            <h3 class="benefit-item__title">Eficiencia Humana</h3>
+                            <p>Aumentamos la productividad sin perder la esencia personal de tu marca. La IA trabaja
+                                para potenciar a tu equipo.</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item stagger-3">
+                        <div class="benefit-item__icon-container benefit-item--tertiary">
+                            <span class="benefit-item__icon">🔒</span>
+                        </div>
+                        <div class="benefit-item__content">
+                            <h3 class="benefit-item__title">Ética y Transparencia</h3>
+                            <p>Tus datos y los de tus clientes son sagrados. Priorizamos la privacidad, la seguridad y
+                                la explicación clara de nuestros algoritmos.</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item stagger-4">
+                        <div class="benefit-item__icon-container benefit-item--quaternary">
+                            <span class="benefit-item__icon">⚙️</span>
+                        </div>
+                        <div class="benefit-item__content">
+                            <h3 class="benefit-item__title">Personalización ADN</h3>
+                            <p>No creemos en tallas únicas. Cada solución se adapta al ADN de tu organización,
+                                asegurando resultados únicos y medibles.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="section-divider"></div> 
+
+        <section id="formacion" class="section section--ia-bg">
+            <div class="container">
+                <div class="split-layout reveal">
+        
+                    <div class="workshop-info">
+                        <h2 class="section__title">Taller IA: Domina tu <span class="text-primary">Búsqueda de Empleo</span>
+                        </h2>
+                        <p class="workshop-description">
+                            El mercado laboral evoluciona. Aprende a usar la Inteligencia Artificial para potenciar tu
+                            perfil y asegurar tu lugar entre los mejores candidatos.
+                        </p>
+        
+                        <ul class="workshop-benefits">
+                            <li><span class="icon">📄</span> Optimización de CV y Perfil con IA</li>
+                            <li><span class="icon">⚙️</span> Prompt Engineering para Cartas y Seguimiento.</li>
+                            <li><span class="icon">🌟</span> Construcción de tu Marca Personal con IA.</li>
+                            <li><span class="icon">🔍</span> Estrategias avanzadas de búsqueda automatizada</li>
+                        </ul>
+        
+                        <a href="#contacto" class="btn btn--primary btn--lg pulse">Inscríbete Ahora</a>
+                    </div>
+        
+                    <div class="workshop-visual">
+                        <div class="neon-frame">
+                            <img src="images\pantallaIA.png"
+                                alt="Representación digital de una cabeza en malla neón azul con iconos de datos"
+                                class="frame-image">
+        
+                            <p class="frame-caption text-primary">Inteligencia y Datos al servicio de tu crecimiento.</p>
+                        </div>
+                    </div>
+        
+                </div>
+            </div>
+        </section>
+        <div class="section-divider"></div>
+<section id="politica" class="section">
+    <div class="container">
+        <div class="glass reveal" style="padding: 3rem; text-align: center;">
+            <h2 class="section__title" style="font-size: 2rem;">Nuestro Compromiso con la IA Ética</h2>
+            <p style="max-width: 700px; margin: 0 auto 3rem auto;">
+                En SyntexIA, nos regimos por un código de ética estricto. Nuestro compromiso se basa en estos tres
+                pilares de desarrollo responsable, fundamentales para reescribir el futuro de la tecnología.
+            </p>
+
+            <div class="principles-grid">
+
+                <div class="principle glass">
+                    <span class="principle__number">01</span>
+                    <h3>Transparencia y Explicabilidad</h3>
+                    <p>Aplicamos XAI (Explicabilidad de IA) en cada solución para que sus decisiones sean comprensibles
+                        y auditables[cite: 66]. Priorizamos el consentimiento claro y la honestidad en nuestros
+                        procesos[cite: 179].</p>
+                </div>
+
+                <div class="principle glass">
+                    <span class="principle__number">02</span>
+                    <h3>Diseño Anti-Sesgo y Equidad</h3>
+                    <p>Monitoreamos y mitigamos el sesgo de datos de forma continua para garantizar que nuestros
+                        algoritmos promuevan resultados justos y equitativos, evitando la discriminación[cite: 67].</p>
+                </div>
+
+                <div class="principle glass">
+                    <span class="principle__number">03</span>
+                    <h3>Responsabilidad y Regulación</h3>
+                    <p>Aseguramos la trazabilidad de la IA en procesos sensibles[cite: 179]. Mantenemos el cumplimiento
+                        estricto con la regulación global, incluyendo GDPR y el IA Act[cite: 68], para un desarrollo
+                        responsable.</p>
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 3rem;">
+                <a href="politica-privacidad.html" class="btn btn--outline">Política de Privacidad</a>
+                <a href="terminos-condiciones.html" class="btn btn--outline">Términos y Condiciones</a>
+            </div>
+        </div>
+    </div>
+</section>
+        <div class="section-divider"></div>
+
         <section id="contacto" class="section section--contact">
             <div class="container">
                 <div class="contact-wrapper glass reveal">
@@ -79,11 +279,6 @@
                         <h2 class="section__title">Hablemos de <br>tu Futuro</h2>
                         <p>¿Listo para dar el siguiente paso? Contáctanos a través de nuestras redes o envíanos un
                             mensaje directo.</p>
-                        <div class="social-links">
-                            <a href="#" class="social-link">LinkedIn</a>
-                            <a href="#" class="social-link">Instagram</a>
-                            <a href="#" class="social-link">Facebook</a>
-                        </div>
                     </div>
                     <form id="contact-form" class="contact-form">
                         <div class="form-group">
@@ -107,15 +302,44 @@
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="container footer__inner">
-            <p>&copy; 2024 SyntexIA Consulting. Todos los derechos reservados.</p>
-            <div class="footer__links">
-                <a href="#">Política de Privacidad</a>
-                <a href="#">Términos de Uso</a>
+    <footer class="footer footer--dark">
+    <div class="container footer__grid">
+        
+        <div class="footer__col footer__branding">
+            <a href="index.html" class="logo footer__logo">
+                Syntex<span class="text-primary">IA</span>
+            </a>
+            <p class="footer__claim">
+                Reescribimos el Futuro con IA Ética.
+            </p>
+        </div>
+        
+        <div class="footer__col footer__links">
+            <h3 class="footer__heading">Información Legal</h3>
+            <ul class="footer__list">
+                <li><a href="politica-privacidad.html" class="footer__link">Política de Privacidad</a></li>
+                <li><a href="terminos-condiciones.html" class="footer__link">Términos y Condiciones</a></li>
+                <li><a href="codigo-etica.html" class="footer__link">Código de Ética de IA</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer__col footer__social">
+            <h3 class="footer__heading">Conéctate</h3>
+            <div class="social-links--footer">
+                <a href="https://www.linkedin.com/search/results/all/?heroEntityKey=urn%3Ali%3Aorganization%3A108871567&keywords=SyntexIA%20Consulting&origin=ENTITY_SEARCH_HOME_HISTORY&sid=.E7" class="social-icon-link">LinkedIn</a>
+                <a href="https://www.instagram.com/syntexia.ai/" class="social-icon-link">Instagram</a>
+                <a href="https://www.facebook.com/profile.php?id=61580528732238" class="social-icon-link">Facebook</a>
             </div>
         </div>
-    </footer>
+    </div>
+    
+    <div class="footer__copyright">
+        <div class="container">
+            <p>© 2025 SyntexIA.
+                Todos los derechos reservados.</p>
+        </div>
+    </div>
+</footer>
 
     <script src="main.js"></script>
 </body>

@@ -1,21 +1,33 @@
+/* ======================================================
+    SYNTEXIA - HOJA DE ESTILOS PRINCIPAL
+    ====================================================== */
+
 /* =========================================
-   1. VARIABLES & RESET
-   ========================================= */
+    1. VARIABLES & RESET
+    ========================================= */
+
 :root {
     /* Colors */
-    --bg-dark: #0b0f14;
-    --bg-card: rgba(20, 25, 35, 0.7);
-    --text-main: #e6f1ff;
-    --text-muted: #a0aab5;
+    --bg-dark: #0b0f14; /* Fondo Oscuro Principal */
+    --bg-card: rgba(20, 25, 35, 0.7); /* Fondo Glassmorphism */
+    --text-main: #e6f1ff; /* Texto Principal (Claro) */
+    --text-muted: #a0aab5; /* Texto Secundario/Párrafos */
 
-    --primary: #00e5ff;
-    /* Neon Cyan */
+    /* Colores Neón */
+    --primary: #00e5ff; /* 1. Cyan Neón (Principal) */
     --primary-glow: rgba(0, 229, 255, 0.4);
-    --secondary: #9b5cff;
-    /* Neon Violet */
-    --secondary-glow: rgba(155, 92, 255, 0.4);
+    
+    --secondary: #5200f5a0; /* 2. Violeta Neón */
+    --secondary-glow: rgba(97, 0, 254, 0.4);
+    
+    --tertiary: #00ff55; /* 3. Verde Neón */
+    --tertiary-glow: rgba(0, 255, 136, 0.4);
+    
+    --quaternary: #ff2d87; /* 4. Magenta Neón */
+    --quaternary-glow: rgba(255, 45, 135, 0.4);
 
     --border-glass: rgba(255, 255, 255, 0.1);
+    --gold: #f4c507;
 
     /* Typography */
     --font-head: 'Montserrat', sans-serif;
@@ -27,6 +39,7 @@
     --radius: 16px;
 }
 
+/* Reset Estándar */
 * {
     margin: 0;
     padding: 0;
@@ -71,8 +84,20 @@ video {
 }
 
 /* =========================================
-   2. UTILITY CLASSES
+    2. UTILITY CLASSES (Utilidades)
+    ========================================= */
+/* =========================================
+   2. UTILITY CLASSES (Utilidades)
+   (Añadir aquí)
    ========================================= */
+
+/* Nuevo: Clase para dividir el contenido en dos columnas */
+.split-layout {
+    display: flex; /* O 'grid' con 'grid-template-columns: 55% 45%;' */
+    gap: 3rem; /* Espacio entre las columnas de texto e imagen */
+    align-items: center; /* Centra verticalmente el texto y la imagen */
+    flex-wrap: nowrap; /* Evita que se apilen en anchos intermedios (importante) */
+}
 .container {
     width: 90%;
     max-width: var(--container-width);
@@ -83,10 +108,33 @@ video {
     color: var(--primary);
 }
 
-.grid--3 {
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+.text-muted {
+    color: var(--text-muted);
 }
 
+.text-main {
+    color: var(--text-main);
+}
+
+/* Grid Layouts */
+.grid {
+    display: grid;
+    gap: 2rem;
+}
+
+.grid--3 {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    margin-inline: auto; 
+    max-width: var(--container-width);
+}
+.grid--4 {
+    grid-template-columns: repeat(2, minmax(300px, 1fr)); 
+    max-width: 900px; /* Limita el ancho para el 2x2 */
+    margin-inline: auto;
+    gap: 3rem; 
+}
+
+/* Efectos de Estilo */
 .glass {
     background: var(--bg-card);
     backdrop-filter: blur(12px);
@@ -94,10 +142,27 @@ video {
     border: 1px solid var(--border-glass);
 }
 
+/* Contenido oculto/visible (para transiciones) */
+.hidden {
+    display: none;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 0.5s ease-out, max-height 0.5s ease-out;
+}
+
+.visible-content {
+    display: block;
+    opacity: 1;
+    max-height: 500px;
+    padding-bottom: 0;
+}
+
 /* =========================================
-   3. COMPONENTS
-   ========================================= */
-/* Buttons */
+    3. COMPONENTS (Componentes de UI)
+    ========================================= */
+
+/* --- 3.1 Botones (Buttons) --- */
 .btn {
     display: inline-block;
     padding: 0.8rem 1.5rem;
@@ -109,74 +174,108 @@ video {
     border: 1px solid transparent;
 }
 
+/* Efecto de Hover General (Scale) */
+.btn:hover {
+    transform: scale(1.05);
+}
+
+/* Botones con Degradado y Animación de Brillo */
 .btn--primary {
-    background: var(--primary);
-    color: #000;
+    background: linear-gradient(270deg, var(--primary), var(--secondary));
+    color: #ffffff;
     box-shadow: 0 0 15px var(--primary-glow);
+    background-size: 400% 400%;
+    animation: gradientShift 6s ease infinite;
 }
-
-.btn--primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 25px var(--primary-glow);
-}
-
 .btn--secondary {
-    background: var(--secondary);
+    background: linear-gradient(270deg, var(--secondary), var(--primary));
     color: #fff;
-    box-shadow: 0 0 15px var(--secondary-glow);
+    box-shadow: 0 0 15px var(--primary-glow);
+    background-size: 400% 400%;
+    animation: gradientShift 6s ease infinite;
 }
-
+.btn--primary:hover,
 .btn--secondary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0 25px var(--secondary-glow);
+    border: 2px solid rgba(255, 217, 0, 0.557);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
 }
 
-.btn--outline {
+/* Botón Estilo Tech (Glassmorphism sutil) */
+.btn--tech {
+    position: relative;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    border: 2px solid transparent;
+    background: rgba(0, 0, 0, 0.4);
+    color: #fffdfd;
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+    transition: all 0.4s ease;
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(4px);
+}
+.btn--tech:hover {
+    transform: translateY(-2px) scale(1.02);
     border-color: var(--primary);
-    color: var(--primary);
+    box-shadow: 0 0 20px var(--primary-glow);
+}
+
+/* Botón Outline Neón */
+.btn--neon {
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 15px var(--primary-glow);
     background: transparent;
 }
-
-.btn--outline:hover {
+.btn--neon:hover {
     background: rgba(0, 229, 255, 0.1);
+    transform: scale(1.05);
+    box-shadow: 0 0 30px var(--primary-glow);
 }
 
-.btn--block {
-    display: block;
-    width: 100%;
-    text-align: center;
-}
+/* --- 3.2 Tarjetas (Cards) --- */
 
-.btn--lg {
-    padding: 1rem 2rem;
-    font-size: 1.1rem;
-}
-
-/* Cards */
+/* Base de la Tarjeta */
 .card {
     background: var(--bg-card);
     border: 1px solid var(--border-glass);
     border-radius: var(--radius);
     padding: 2rem;
-    transition: transform 0.3s ease, border-color 0.3s ease;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.5s ease;
+    transform: translateY(0) scale(1);
+    text-align: center;
 }
 
-.card:hover {
-    transform: translateY(-5px);
-    border-color: var(--primary);
+/* Brillo Neón Sutil Constante */
+.card:not(:hover) {
+    box-shadow: 0 0 5px var(--primary-glow); 
+    border: 1px solid var(--border-glass); 
 }
 
+/* Estilos de Contenido de la Tarjeta */
 .card__icon {
-    font-size: 2.5rem;
+    font-size: 3rem; 
     margin-bottom: 1rem;
+    color: var(--primary); 
+    text-shadow: 0 0 5px var(--primary-glow); 
 }
-
 .card__title {
     margin-bottom: 1rem;
-    font-size: 1.5rem;
+    font-size: 1.6rem; 
+    color: var(--text-main);
+}
+.card__desc {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.5;
 }
 
-/* Header */
+/* =========================================
+    4. LAYOUT & SECTIONS (Estructura)
+    ========================================= */
+
+/* --- 4.1 Header (Navegación) --- */
 .header {
     position: sticky;
     top: 0;
@@ -184,33 +283,31 @@ video {
     height: var(--header-height);
     display: flex;
     align-items: center;
+    background-color: var(--bg-dark); /* Color de fondo para que la cabecera no sea transparente */
     border-bottom: 1px solid var(--border-glass);
 }
-
 .header__inner {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    
 }
-
 .logo {
     font-family: var(--font-head);
     font-weight: 800;
     font-size: 1.5rem;
     letter-spacing: -0.5px;
 }
-
 .nav__list {
     display: flex;
-    gap: 2rem;
+    gap: 3rem;
     align-items: center;
 }
-
 .nav__link:hover {
     color: var(--primary);
 }
+/* --- 4.2 Hero (Principal) --- */
 
-/* Hero */
 .hero {
     position: relative;
     height: 100vh;
@@ -218,116 +315,508 @@ video {
     align-items: center;
     justify-content: center;
     text-align: center;
+    padding-top: 5rem;
+    /* Espacio para el header */
     overflow: hidden;
 }
-
-.hero__bg {
+.background-video {
+    /* Posiciona el video libremente respecto al contenedor .hero */
+    position: absolute; 
+    /* Cubre toda el área del contenedor */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* ¡CLAVE! Asegura que el video llene el espacio sin distorsionarse (recorta si es necesario) */
+    object-fit: cover; 
+    
+    /* Mueve el video al fondo (detrás de la capa de superposición y del texto) */
+    z-index: -2; 
+}
+/* Nuevo: Contenedor y elemento de Video */
+.hero__bg-video-container {
     position: absolute;
-    inset: 0;
-    z-index: -1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 0;
+    overflow: hidden;
 }
 
 .hero__video {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.6;
+    /* Asegura que el video cubra */
+    position: absolute;
 }
 
 .hero__overlay {
     position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, rgba(11, 15, 20, 0.8), rgba(11, 15, 20, 0.95));
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    /* Capa oscura para contraste */
+    z-index: 1;
 }
 
 .hero__content {
     position: relative;
-    z-index: 1;
-    max-width: 800px;
+    z-index: 2;
+    max-width: 900px;
+    color: var(--text-light);
+    padding: 1rem;
 }
 
 .hero__title {
-    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 4rem;
+    line-height: 1.1;
     margin-bottom: 1.5rem;
-    min-height: 1.2em;
-    /* Prevent layout shift */
-}
-
-.cursor {
-    display: inline-block;
-    width: 3px;
-    background-color: var(--primary);
-    animation: blink 1s infinite;
+    text-transform: uppercase;
 }
 
 .hero__subtitle {
-    font-size: clamp(1.1rem, 2vw, 1.5rem);
-    color: var(--text-muted);
-    margin-bottom: 2.5rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    margin-bottom: 3rem;
+    color: var(--gold);
 }
 
-.hero__actions {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    flex-wrap: wrap;
+.text-glitch {
+    /* Efecto Neón Glitch/Glow */
+    text-shadow: 0 0 10px rgba(0, 224, 255, 0.7), 0 0 20px rgba(0, 224, 255, 0.5);
+    animation: neon-glow 1.5s ease-in-out infinite alternate;
 }
 
-/* Sections */
+@keyframes neon-glow {
+    from {
+        text-shadow: 0 0 5px var(--color-primary), 0 0 10px var(--color-primary);
+    }
+
+    to {
+        text-shadow: 0 0 15px var(--color-primary), 0 0 30px rgba(0, 224, 255, 0.4);
+    }
+}
+
+/* Efecto de Pulso para CTA (Tomado del código anterior) */
+.pulse {
+    animation: pulse-effect 2s infinite;
+}
+
+@keyframes pulse-effect {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 224, 255, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(0, 224, 255, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 224, 255, 0);
+    }
+}
+/* --- 4.3 Sections (Generales) --- */
 .section {
-    padding: 6rem 0;
+    padding-top: 3rem;
+    padding-bottom: 6rem;
 }
-
 .section--alt {
     background: #0e131a;
 }
-
 .section__header {
-    text-align: center;
+    text-align: center; /* ⭐ CLAVE: Centra el texto dentro del contenedor ⭐ */
     margin-bottom: 4rem;
     max-width: 700px;
     margin-inline: auto;
 }
-
 .section__title {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    animation: pulseTitle 2s ease-in-out infinite;
+    text-shadow: 0 0 10px var(--primary-glow);
+    margin-bottom: 4rem; 
+    /* El text-align: center; se hereda de .section__header */
 }
-
-.section__desc {
+.section__subtitle {
+    font-size: 1.2rem;
     color: var(--text-muted);
-    font-size: 1.1rem;
+    text-align: center; /* ⭐ Aseguramos que el subtítulo esté centrado ⭐ */
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 4rem; 
+}
+.section__desc {
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+}
+.section-divider {
+    width: 100%;
+    height: 2px;
+    /* Línea de neón brillante */
+    background: linear-gradient(to right, transparent 5%, var(--primary-glow) 20%, var(--primary) 50%, var(--primary-glow) 80%, transparent 95%);
+    box-shadow: 0 0 15px var(--primary-glow);
+    margin: 4rem 0;
+    opacity: 0.8;
+}
+.section__header {
+    text-align: center; /* ⭐ Esto centra el título y subtítulo en Servicios/Beneficios ⭐ */
+    margin-bottom: 4rem;
+    max-width: 700px;
+    margin-inline: auto;
+}
+/* --- 4.4 Sección Servicios (Diseño Asimétrico + Neón) --- */
+.section--servicios {
+    position: relative;
+    padding-bottom: 5rem;
+}
+.service-module {
+    position: relative;
+    padding: 3rem 2rem;
+    background: rgba(11, 15, 20, 0.8); 
+    border: none; 
+    
+    /* Forma asimétrica futurista */
+    clip-path: polygon(0% 0%, 100% 0%, 100% 85%, 90% 100%, 0% 100%);
+    
+    /* Sombra interna para el efecto de borde tecnológico */
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.6);
+    
+    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    overflow: hidden; /* Oculta la animación de escaneo cuando sale */
 }
 
-/* Training (Split Layout) */
-.split-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
+/* Contenido del Módulo de Servicio */
+.service-module .card__icon {
+    font-size: 3.5rem; 
+    margin-bottom: 0.5rem;
+    line-height: 1; 
+    transition: transform 0.3s ease;
 }
-
-.workshop-card {
-    padding: 1.5rem;
-    border-radius: var(--radius);
-    margin-bottom: 1rem;
-    border-left: 4px solid var(--secondary);
-}
-
-.workshop-card h4 {
-    color: var(--secondary);
+.service-module .card__title {
+    font-size: 1.8rem;
+    margin-top: 0.5rem;
     margin-bottom: 0.5rem;
 }
 
-/* Principles */
+/* Hover General del Módulo */
+.service-module:hover {
+    transform: translateY(-8px) scale(1.02); 
+    border-color: transparent; 
+}
+
+/* Efectos de Color Neón Específicos para el Hover */
+.card--primary:hover {
+    box-shadow: 0 0 30px var(--primary-glow), 0 0 5px var(--primary); 
+    border: 1px solid var(--primary);
+}
+.card--secondary:hover {
+    box-shadow: 0 0 30px var(--secondary-glow), 0 0 5px var(--secondary);
+    border: 1px solid var(--secondary);
+}
+.card--secondary .card__icon { color: var(--secondary); text-shadow: 0 0 5px var(--secondary-glow); }
+
+.card--tertiary:hover {
+    box-shadow: 0 0 30px var(--tertiary-glow), 0 0 5px var(--tertiary);
+    border: 1px solid var(--tertiary);
+}
+.card--tertiary .card__icon { color: var(--tertiary); text-shadow: 0 0 5px var(--tertiary-glow); }
+
+.card--quaternary:hover {
+    box-shadow: 0 0 30px var(--quaternary-glow), 0 0 5px var(--quaternary);
+    border: 1px solid var(--quaternary);
+}
+.card--quaternary .card__icon { 
+    color: var(--quaternary); 
+    text-shadow: 0 0 5px var(--quaternary-glow); 
+}
+
+/* Separador Inferior de la Sección Servicios */
+.section--servicios::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 5%; 
+    width: 90%; 
+    height: 2px; 
+    background: linear-gradient(
+        90deg, 
+        rgba(0, 0, 0, 0) 0%, 
+        var(--primary) 50%, 
+        rgba(0, 0, 0, 0) 100% 
+    );
+    box-shadow: 0 0 15px var(--primary-glow); 
+    opacity: 0.3;
+}
+
+/* --- 4.5 Sección Origen (Fondo de Partículas/Red) --- */
+.section--origen {
+    min-height: 80vh; 
+    display: flex;
+    align-items: center; 
+    justify-content: center; 
+    background-color: #0b0f14; 
+    position: relative;
+    overflow: hidden;
+    padding-top: 5rem;
+    padding-bottom: 8rem; 
+}
+/* Capa de fondo de partículas/red */
+.section--origen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0; 
+    background-image: radial-gradient(var(--primary) 1px, transparent 1px),
+                      radial-gradient(var(--primary) 1px, transparent 1px);
+    background-size: 80px 80px;
+    background-position: 0 0, 40px 40px;
+    opacity: 0.08; 
+}
+.origin-content-wrapper {
+    justify-content: center;
+    align-items: center;
+    position: relative; 
+    z-index: 10; 
+    max-width: 900px; 
+    /* Añadir text-align: center al wrapper para centrar el contenido de bloque */
+    text-align: center;
+    margin-inline: auto;
+}
+.glass--origen {
+    /* Tarjeta de Glassmorphism para el texto */
+    background: rgba(20, 25, 35, 0.95); 
+    border: 1px solid var(--primary);
+    box-shadow: 0 0 30px var(--primary-glow);
+    padding: 3rem;
+    border-radius: var(--radius);
+    max-width: 650px;
+    margin-inline: auto;
+    text-align: center;
+}
+.origen__historia p {
+    max-width: 550px;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    text-align: left; /* Clave para el texto justificado */
+    margin-inline: auto;
+    word-spacing: normal;
+    letter-spacing: normal
+}
+.origen__pregunta {
+    font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+    font-weight: 700;
+    color: var(--text-main); 
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+    margin-bottom: 2rem;
+}
+
+/* --- 4.6 Sección Beneficios (Timeline Neón) --- */
+.benefits-list__wrapper {
+    max-width: 800px; 
+    margin: 4rem auto 0 auto; 
+    position: relative;
+    padding-left: 100px; 
+}
+
+/* Línea de conexión vertical central (cable de datos) */
+.benefits-list__wrapper::before {
+    content: '';
+    position: absolute;
+    left: 45px; 
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: var(--primary);
+    box-shadow: 0 0 10px var(--primary-glow);
+    opacity: 0.3;
+}
+
+/* Item de la lista (Nodo) */
+.benefit-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 3rem;
+    position: relative;
+    padding: 0; 
+}
+
+/* Contenedor del Icono (el "Nodo" de la conexión) */
+.benefit-item__icon-container {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 35px;
+    margin-left: -32px; /* Mueve el círculo sobre la línea central */
+    position: relative;
+    z-index: 10;
+    background-color: var(--bg-card); 
+    border: 3px solid; 
+    box-shadow: 0 0 10px; 
+}
+.benefit-item__title {
+    font-size: 1.5rem;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+
+/* Estilos de Color Neón por Item (Nodos) */
+.benefit-item--primary .benefit-item__icon-container {
+    border-color: var(--primary);
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+.benefit-item--secondary .benefit-item__icon-container {
+    border-color: var(--secondary);
+    box-shadow: 0 0 15px var(--secondary-glow);
+}
+.benefit-item--tertiary .benefit-item__icon-container {
+    border-color: var(--tertiary);
+    box-shadow: 0 0 15px var(--tertiary-glow);
+}
+.benefit-item--quaternary .benefit-item__icon-container {
+    border-color: var(--quaternary); 
+    box-shadow: 0 0 15px var(--quaternary-glow);
+}
+
+/* --- 4.7 Sección Formación (Training) - Estilos Específicos --- */
+
+/* Ajuste de los contenedores de columna para la proporción */
+.workshop-info {
+    flex-grow: 1; 
+    max-width: 55%; /* Columna de texto */
+}
+
+.workshop-description {
+    /* Estilo para el párrafo principal */
+    margin-bottom: 1.5rem; 
+    font-weight: 600; /* Lo hacemos más grueso para que destaque */
+    font-size: 1.15rem;
+    line-height: 1.5;
+    color: var(--text-main);
+}
+
+.workshop-visual {
+    /* Columna de la imagen */
+    flex-grow: 1;
+    max-width: 45%; 
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0; /* Pequeño padding vertical para centrar mejor */
+}
+
+/* Estilo para la lista de Beneficios (Limpio y con iconos neón) */
+.workshop-benefits {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.workshop-benefits li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+    color: var(--text-muted); /* Color de párrafo, pero claro */
+}
+
+.workshop-benefits .icon {
+    font-size: 1.4rem;
+    color: var(--primary); /* El neón cian para el toque innovador */
+    text-shadow: 0 0 5px var(--primary-glow);
+}
+
+
+/* --- MARCO INNOVADOR NEÓN (GLASSMORPHISM) --- */
+
+.neon-frame:hover {
+    box-shadow: 0 0 30px var(--primary-glow), 0 0 5px var(--primary);
+}
+
+.frame-caption {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.95rem;
+    color: var(--primary); /* Texto del pie en color neón */
+    font-weight: 500;
+}
+
+
+/* --- RESPONSIVE ADJUSTMENTS (Se hereda de tus Media Queries) --- */
+
+@media (max-width: 768px) {
+    /* Estas reglas ya están en tu CSS y hacen que las columnas se apilen */
+    .workshop-info {
+            max-width: 55%;
+        }
+    
+        .workshop-visual {
+            max-width: 45%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+}
+/* Clase para añadir la imagen como fondo de sección */
+.section--ia-bg {
+    /* 1. Resetear el fondo para que la imagen sea visible */
+    background: none; 
+    
+    /* 2. Propiedades de la Imagen de Fondo */
+    background-image: url("images/mesaescritorio.png"); /* ¡IMPORTANTE: Cambia esta URL! */
+    background-size: cover; /* Asegura que la imagen cubra toda la sección */
+    background-position: center center; /* Centra la imagen */
+    background-repeat: no-repeat; /* Evita que la imagen se repita */
+    
+    /* 3. Ajuste de Altura mínima (opcional) */
+    min-height: 800px; 
+    
+    /* 4. Propiedad de Scroll (efecto Parallax sutil, opcional) */
+    background-attachment: fixed;
+}
+
+/* 5. Oscurecer el Fondo (para que el texto blanco se lea mejor) */
+/* Usamos un pseudo-elemento que actúa como una capa oscura sobre la imagen */
+.section--ia-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Ajusta el color y la opacidad. Aquí usamos un fondo negro semi-transparente. */
+    background: rgba(0, 0, 0, 0.7); 
+    z-index: 1;
+}
+
+/* 6. Asegurar que el Contenido (Texto) esté por encima de la capa oscura */
+.section--ia-bg .container {
+    position: relative; 
+    z-index: 2; /* Esto trae el texto al frente */
+}
+/* --- 4.8 Sección Principios (Principles) --- */
 .principles-grid {
     display: flex;
     justify-content: space-between;
     gap: 2rem;
-    margin-top: 3rem;
+    margin-top: 3rem; 
     flex-wrap: wrap;
 }
-
 .principle {
     flex: 1;
     min-width: 250px;
@@ -336,7 +825,6 @@ video {
     border-radius: var(--radius);
     text-align: left;
 }
-
 .principle__number {
     display: block;
     font-size: 3rem;
@@ -344,13 +832,67 @@ video {
     color: rgba(255, 255, 255, 0.05);
     margin-bottom: -1rem;
 }
-
 .principle h3 {
     color: var(--primary);
     margin-bottom: 1rem;
 }
 
-/* Contact */
+/* Hover de Principios (Rotación de Colores de Acento) */
+/* Principio 01 (Primary: Cian) */
+.principle:nth-child(1):hover {
+    border-color: var(--primary); 
+    box-shadow: 0 0 15px var(--primary-glow);
+    transition: all 0.3s ease-in-out;
+    transform: translateY(-5px); 
+}
+.principle:nth-child(1):hover .principle__number {
+    color: var(--primary);
+    text-shadow: 0 0 5px var(--primary-glow); 
+}
+
+/* Principio 02 (Secondary: Violeta) */
+.principle:nth-child(2):hover {
+    border-color: var(--secondary); 
+    box-shadow: 0 0 15px var(--secondary-glow); 
+    transition: all 0.3s ease-in-out;
+    transform: translateY(-5px); 
+}
+.principle:nth-child(2):hover .principle__number {
+    color: var(--secondary);
+    text-shadow: 0 0 5px var(--secondary-glow); 
+}
+
+/* Principio 03 (Tertiary: Verde) */
+.principle:nth-child(3):hover {
+    border-color: var(--tertiary); 
+    box-shadow: 0 0 15px var(--tertiary-glow); 
+    transition: all 0.3s ease-in-out;
+    transform: translateY(-5px); 
+}
+.principle:nth-child(3):hover .principle__number {
+    color: var(--tertiary);
+    text-shadow: 0 0 5px var(--tertiary-glow); 
+}
+
+/* --- ESTILOS DE HOVER PARA ENLACES DE DOCUMENTOS (Index) --- */
+/* 1. Estilo Base para el Enlace */
+.principles-grid + div a.btn--outline {
+    /* Desactivamos el borde predefinido para usarlo como subrayado */
+    border: none;
+    padding: 0;
+    padding-bottom: 5px; 
+    border-bottom: 2px solid transparent; 
+    transition: all 0.3s ease-out;
+    color: var(--text-main); 
+}
+/* 2. El Efecto al Pasar el Ratón (HOVER) */
+.principles-grid + div a.btn--outline:hover {
+    border-bottom: 2px solid var(--primary); /* Línea neón azul cian */
+    color: var(--primary); /* Ilumina el texto con el color neón */
+}
+
+
+/* --- 4.9 Sección Contacto (Contact) --- */
 .contact-wrapper {
     display: grid;
     grid-template-columns: 1fr 1.5fr;
@@ -358,43 +900,9 @@ video {
     padding: 4rem;
     border-radius: var(--radius);
 }
-
-.contact-info {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.social-links {
-    margin-top: 2rem;
-    display: flex;
-    gap: 1rem;
-}
-
-.social-link {
-    color: var(--text-muted);
-    border: 1px solid var(--border-glass);
-    padding: 0.5rem 1rem;
-    border-radius: 50px;
-}
-
-.social-link:hover {
-    color: var(--primary);
-    border-color: var(--primary);
-}
-
-/* Form */
 .form-group {
     margin-bottom: 1.5rem;
 }
-
-.form-group label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-size: 0.9rem;
-    color: var(--text-muted);
-}
-
 .form-group input,
 .form-group textarea {
     width: 100%;
@@ -405,47 +913,198 @@ video {
     color: var(--text-main);
     font-family: var(--font-body);
 }
-
 .form-group input:focus,
 .form-group textarea:focus {
     outline: none;
     border-color: var(--primary);
 }
-
-/* Footer */
-.footer {
-    padding: 2rem 0;
-    border-top: 1px solid var(--border-glass);
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-}
-
-.footer__inner {
+.social-links {
+    margin-top: 2rem;
     display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
     gap: 1rem;
 }
-
-.footer__links {
-    display: flex;
-    gap: 1.5rem;
+.social-link {
+    color: var(--text-muted);
+    border: 1px solid var(--border-glass);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+}
+.social-link:hover {
+    color: var(--primary);
+    border-color: var(--primary);
 }
 
+/* --- 4.10 Footer (Pie de Página) --- */
+/* --- Estilos para el Footer Mejorado --- */
+/* --- Estilos para el Footer Mejorado --- */
+
+.footer--dark {
+    background-color: var(--bg-dark); /* Color de fondo oscuro principal */
+    color: var(--text-light);
+    padding-top: 5rem;
+    font-size: 1rem;
+    border-top: 1px solid var(--border-color); /* Separador sutil */
+}
+
+.footer__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas iguales */
+    gap: 3rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 3rem;
+}
+
+.footer__heading {
+    color: var(--color-primary-light); /* Color neón para los títulos */
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+/* Columna de Branding */
+.footer__branding .footer__claim {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 1rem;
+}
+/* --- Estilo para centrar el Copyright --- */
+.footer__copyright {
+    padding: 1rem 0; /* Espacio vertical */
+    text-align: center; /* ESTO CENTRA EL TEXTO HORIZONTALMENTE */
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background-color: rgba(0, 0, 0, 0.2); /* Mantiene el fondo sutil */
+}
+
+/* Opcional: Esto asegura que el contenido dentro del contenedor siga centrado */
+.footer__copyright .container {
+    padding: 0;
+}
+/* Columna de Enlaces */
+.footer__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer__list li {
+    margin-bottom: 0.8rem;
+}
+
+.footer__link {
+    color: var(--text-light);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer__link:hover {
+    color: var(--color-primary); /* Efecto hover neón */
+}
+
+/* Columna de Contacto y Redes */
+.social-links--footer a {
+    display: inline-block;
+    color: var(--text-light);
+    text-decoration: none;
+    margin-right: 1.5rem;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.social-links--footer a:hover {
+    color: var(--color-secondary); /* Efecto hover diferente para redes */
+}
+
+.footer__contact-cta {
+    margin-top: 2rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05); /* Fondo sutil para el CTA */
+    border-radius: 8px;
+    text-align: center;
+}
+
+.footer__contact-cta p {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    color: var(--text-light);
+}
+
+/* Sección de Cumplimiento */
+.footer__compliance {
+    padding: 1rem 0;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background-color: rgba(0, 0, 0, 0.2);
+}
 /* =========================================
-   5. ANIMATIONS
-   ========================================= */
+    5. LEGAL PAGES (Páginas Legales)
+    ========================================= */
+
+/* --- 5.1 Estilos para la Página Legal (politica-privacidad.html) --- */
+
+/* CLAVE: Aplica el fondo oscuro a todo el cuerpo de la página legal */
+.legal-body {
+    background-color: var(--bg-dark); 
+    color: var(--text-muted); 
+    line-height: 1.6;
+    font-family: var(--font-body); 
+    min-height: 100vh;
+}
+
+/* El main container para el contenido debe tener un ancho máximo y estar centrado */
+.legal-document {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Estilos del Header/Nav (Lo mantenemos oscuro) */
+.header {
+    background-color: var(--bg-dark); 
+    border-bottom: 1px solid var(--border-glass); 
+}
+
+/* Título principal de la Política (Neón Cian) */
+.legal-document h1 {
+    color: var(--primary); 
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 0.5rem;
+    font-family: var(--font-head);
+    font-weight: 700;
+}
+
+/* Subtítulos de las secciones (1. Información que Recopilamos, etc.) - Neón Violeta */
+.legal-document h2 {
+    color: var(--secondary); /* Violeta Neón */
+    font-size: 1.6rem;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border-glass); 
+    font-family: var(--font-head);
+}
+
+/* Párrafo inicial y general debe ser claro */
+.legal-document p {
+    color: var(--text-main); 
+}
+
+/* Resaltado de términos clave dentro de las listas (Neón Cian) */
+.legal-document li strong {
+    color: var(--primary); 
+}
+
+
+/* =========================================
+    6. ANIMATIONS (Definiciones de Keyframes)
+    ========================================= */
+
 @keyframes blink {
-
-    0%,
-    100% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: 0;
-    }
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
 }
 
 @keyframes fadeInUp {
@@ -453,78 +1112,150 @@ video {
         opacity: 0;
         transform: translateY(30px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-.reveal {
-    opacity: 0;
-    /* Hidden by default */
+@keyframes gradientShift {
+    0% { background-position: 0% 50% }
+    50% { background-position: 100% 50% }
+    100% { background-position: 0% 50% }
 }
 
+@keyframes pulseTitle {
+    0%, 100% { text-shadow: 0 0 10px var(--primary-glow); }
+    50% { text-shadow: 0 0 20px var(--primary-glow); }
+}
+
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 10px var(--primary-glow), 0 0 20px var(--primary-glow); transform: scale(1); }
+    50% { box-shadow: 0 0 25px var(--primary-glow), 0 0 40px var(--primary-glow); transform: scale(1.05); }
+    100% { box-shadow: 0 0 10px var(--primary-glow), 0 0 20px var(--primary-glow); transform: scale(1); }
+}
+
+@keyframes nodePulse {
+    0% { transform: scale(1); box-shadow: 0 0 5px var(--primary-glow); }
+    50% { transform: scale(1.3); box-shadow: 0 0 15px var(--primary); }
+    100% { transform: scale(1); box-shadow: 0 0 5px var(--primary-glow); }
+}
+
+/* Animación de Escaneo para Módulos de Servicio */
+@keyframes scanLine {
+    0% { transform: translateY(-100%); } /* Inicia fuera del módulo */
+    100% { transform: translateY(100%); } /* Termina fuera del módulo */
+}
+
+/* Aplicación de la Animación de Escaneo */
+.service-module::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; 
+    background: linear-gradient(
+        0deg, 
+        transparent 0%,
+        var(--primary) 5%, 
+        transparent 10%
+    );
+    animation: scanLine 2.5s infinite linear;
+    opacity: 0.1; 
+}
+.service-module:hover::before {
+    animation-duration: 1.5s; /* Escanea más rápido al interactuar */
+    opacity: 0.3; /* Se vuelve más visible */
+}
+
+/* --- Clases de Revelación y Staggering (JS) --- */
+.reveal {
+    opacity: 0;
+}
 .reveal.visible {
     animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
 
-.stagger-1 {
-    animation-delay: 0.1s;
-}
+/* =========================================
+    7. RESPONSIVE DESIGN (Media Queries)
+    ========================================= */
 
-.stagger-2 {
-    animation-delay: 0.2s;
-}
-
-.stagger-3 {
-    animation-delay: 0.3s;
-}
-
-/* Reduced Motion */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
+/* --- Tablet y Móvil (Max 950px) --- */
+@media (max-width: 950px) {
+    /* Ajuste de Grid 4 (Servicios) */
+    .grid--4 {
+        grid-template-columns: 1fr;
+        max-width: 500px;
     }
-
-    .reveal {
-        opacity: 1;
-        animation: none !important;
-        transition: none !important;
-    }
-
-    .cursor {
-        display: none;
-    }
-
-    .card:hover {
-        transform: none;
+    .service-module {
+        /* Restablece a forma rectangular simple en móvil */
+        clip-path: none; 
+        border-radius: var(--radius);
     }
 }
 
-/* Responsive */
+/* --- Móvil (Max 768px) --- */
 @media (max-width: 768px) {
     .hero__title {
         font-size: 2rem;
     }
-
+    /* El split layout se apila */
     .split-layout,
     .contact-wrapper {
         grid-template-columns: 1fr;
         gap: 2rem;
     }
-
     .contact-wrapper {
         padding: 2rem;
     }
-
     .nav__list {
         display: none;
-        /* Mobile menu logic would go here */
+        /* La lógica del menú móvil iría aquí */
     }
-
     .footer__inner {
         flex-direction: column;
         align-items: center;
+    }
+    /* Ajuste de la sección Origen */
+    .glass--origen {
+        padding: 1.5rem;
+    }
+    /* Ajuste de la sección Beneficios */
+    .benefits-list__wrapper {
+        padding-left: 50px; /* Reducimos el padding */
+    }
+    .benefits-list__wrapper::before {
+        left: 20px; /* Movemos la línea central */
+    }
+    .benefit-item__icon-container {
+        margin-left: -22px; /* Movemos el nodo */
+        margin-right: 15px;
+    }
+    .benefit-item__content {
+        padding-left: 10px;
+    }
+}
+
+/* --- Prevenir Movimiento (Accesibilidad) --- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .reveal {
+        opacity: 1;
+        animation: none !important;
+        transition: none !important;
+    }
+    .cursor,
+    .btn:hover,
+    .card:hover,
+    .service-module::before {
+        animation: none !important;
+        transform: none !important;
     }
 }
