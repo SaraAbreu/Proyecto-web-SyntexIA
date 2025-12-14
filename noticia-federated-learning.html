@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Privacidad en IA: Federated Learning Explicado | SyntexIA Blog">
+    <title>Federated Learning Privacidad | SyntexIA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+        <link rel="stylesheet" href="style.css" />
+    <style>
+        .article-container { max-width: 900px; margin: 0 auto; padding: 0 1rem; }
+        .article-hero { background: linear-gradient(135deg, rgba(0, 229, 255, 0.15), rgba(82, 0, 245, 0.15)); padding: 4rem 2rem; border-radius: 16px; border: 1px solid rgba(0, 229, 255, 0.3); margin-bottom: 3rem; text-align: center; }
+        .article-title { font-size: 2.8rem; font-weight: 800; color: var(--text-main); margin-bottom: 1.5rem; }
+        .article-badge { display: inline-block; background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(82, 0, 245, 0.2)); border: 1px solid var(--primary); color: var(--primary); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.85rem; margin-bottom: 1rem; }
+        .article-meta { display: flex; justify-content: center; gap: 2.5rem; color: var(--text-muted); flex-wrap: wrap; margin-top: 1.5rem; font-size: 0.95rem; }
+        .article-content { line-height: 1.9; color: var(--text-main); font-size: 1.05rem; }
+        .article-content h2 { font-size: 2rem; font-weight: 700; color: var(--primary); margin-top: 2.5rem; margin-bottom: 1.5rem; padding-bottom: 0.8rem; border-bottom: 2px solid rgba(0, 229, 255, 0.2); }
+        .article-content h3 { font-size: 1.35rem; color: var(--text-main); margin-top: 2rem; margin-bottom: 1rem; }
+        .highlight-box { background: linear-gradient(135deg, rgba(0, 229, 255, 0.15), rgba(82, 0, 245, 0.15)); border: 1px solid rgba(0, 229, 255, 0.4); border-left: 4px solid var(--primary); padding: 2rem; border-radius: 12px; margin: 2.5rem 0; }
+        .author-box { background: linear-gradient(135deg, rgba(82, 0, 245, 0.1), rgba(0, 229, 255, 0.1)); border: 1px solid rgba(82, 0, 245, 0.3); padding: 2rem; border-radius: 12px; margin: 3rem 0; text-align: center; }
+        .author-box strong { color: var(--primary); font-size: 1.1rem; }
+        .back-link { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 3rem; padding: 1rem 2rem; background: linear-gradient(135deg, rgba(0, 229, 255, 0.15), rgba(82, 0, 245, 0.15)); border: 1px solid var(--primary); border-radius: 8px; color: var(--primary); text-decoration: none; transition: all 0.3s ease; font-weight: 600; }
+        .back-link:hover { background: var(--primary); color: var(--bg-dark); }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header__wrapper">
+            <a href="index.html" class="header__logo">Syntex<span class="text-primary">IA</span></a>
+            <nav class="nav">
+                <ul class="nav__list">
+                    <li><a href="index.html#origen" class="nav__link">Origen</a></li>
+                    <li><a href="index.html#servicios" class="nav__link">Servicios</a></li>
+                    <li><a href="Blog.html" class="nav__link">Blog</a></li>
+                    <li><a href="index.html#contacto" class="btn btn--primary">📅 Agenda una Reunión</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container article-container">
+        <article>
+            <div class="article-hero">
+                <div class="article-badge">🔐 Privacidad y Seguridad</div>
+                <h1 class="article-title">Federated Learning: La Privacidad en la Era del Aprendizaje Distribuido</h1>
+                <div class="article-meta">
+                    <span>📅 1 de diciembre, 2025</span>
+                    <span>✍️ Equipo SyntexIA</span>
+                    <span>⏱️ 8 min de lectura</span>
+                </div>
+            </div>
+
+            <div class="article-content">
+                <p style="font-size:1.2rem;color:var(--primary);font-weight:600;">Cómo entrenar modelos de IA sin centralizar datos personales. La solución de Google para privacidad y seguridad garantizadas.</p>
+
+                <h2>El Dilema de la Privacidad en IA</h2>
+                <p>Tradicionalmente, entrenar modelos de IA requiere reunir datos centralizadamente. Esto es un riesgo de seguridad y violación de privacidad. ¿Cómo pueden los hospitales entrenar modelos sin compartir registros médicos confidenciales? ¿Cómo pueden bancos entrenar sin compartir datos financieros?</p>
+
+                <h2>¿Qué es Federated Learning?</h2>
+                <p>Federated Learning (FL) es un enfoque revolucionario donde:</p>
+                <ul>
+                    <li>El modelo viaja a los datos, no los datos al modelo</li>
+                    <li>Cada organización entrena localmente con sus propios datos</li>
+                    <li>Solo se comparten los parámetros del modelo, no los datos</li>
+                    <li>Mayor privacidad, sin sacrificar precisión del modelo</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <strong>🔒 Ventaja Crítica:</strong> Con Federated Learning, los datos sensibles nunca dejan la organización. Cumple automáticamente GDPR, HIPAA y otras regulaciones.
+                </div>
+
+                <h2>Cómo Funciona</h2>
+                <h3>Paso 1: Inicialización</h3>
+                <p>Servidor central envía un modelo inicial a múltiples dispositivos/servidores locales.</p>
+                <h3>Paso 2: Entrenamiento Local</h3>
+                <p>Cada participante entrena el modelo con sus datos locales durante varias rondas.</p>
+                <h3>Paso 3: Agregación</h3>
+                <p>Servidor central recolecta los modelos actualizados y promedia los parámetros.</p>
+                <h3>Paso 4: Distribución</h3>
+                <p>Modelo mejorado se devuelve a todos los participantes para siguiente ronda.</p>
+
+                <h2>Casos de Uso en Producción</h2>
+                <h3>Google Keyboard (Gboard)</h3>
+                <p>Mejora sugerencias de palabras entrenando en dispositivos locales sin enviar texto a servidores.</p>
+                <h3>Hospitales</h3>
+                <p>Múltiples hospitales entrenan modelo de diagnóstico sin compartir historiales médicos.</p>
+                <h3>Fintech</h3>
+                <p>Bancos entrenan modelos de detección de fraude colaborativamente sin exponer datos.</p>
+
+                <h2>Desafíos de FL</h2>
+                <ul>
+                    <li><strong>Comunicación:</strong> Más lenta que centralizado</li>
+                    <li><strong>Heterogeneidad:</strong> Datos en dispositivos tienen diferentes distribuciones</li>
+                    <li><strong>Complejidad:</strong> Más difícil de debuggear y optimizar</li>
+                    <li><strong>Seguridad:</strong> Requiere técnicas avanzadas para evitar inferencia de datos</li>
+                </ul>
+
+                <h2>El Futuro</h2>
+                <p>Federated Learning será estándar para cualquier aplicación que maneje datos sensibles. Combinado con homomorphic encryption y differential privacy, crea un triple escudo de protección.</p>
+
+                <div class="author-box">
+                    <strong>📝 Artículo escrito por Equipo SyntexIA</strong>
+                    <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.9rem;">
+                        Especializados en tendencias de IA y transformación digital en los negocios
+                    </p>
+                </div>
+
+                <a href="Blog.html" class="back-link">← Volver al Blog</a>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer footer--premium">
+        <div class="footer-top-border"></div>
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-column footer-branding">
+                        <a href="index.html" class="footer-logo">Syntex<span class="text-primary">IA</span></a>
+                        <p class="footer-description">Transformamos organizaciones con Inteligencia Artificial ética, accesible y responsable.</p>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Soluciones</h4>
+                        <ul class="footer-links">
+                            <li><a href="index.html#servicios" class="footer-link">Asistentes Virtuales</a></li>
+                            <li><a href="index.html#servicios" class="footer-link">Automatización Ética</a></li>
+                            <li><a href="Blog.html" class="footer-link">Blog de IA</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Empresa</h4>
+                        <ul class="footer-links">
+                            <li><a href="index.html#origen" class="footer-link">Nuestro Origen</a></li>
+                            <li><a href="Blog.html" class="footer-link">Blog</a></li>
+                            <li><a href="index.html#contacto" class="footer-link">Contacto</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Legal</h4>
+                        <ul class="footer-links">
+                            <li><a href="politica-privacidad.html" class="footer-link">Política de Privacidad</a></li>
+                            <li><a href="terminos-condiciones.html" class="footer-link">Términos</a></li>
+                            <li><a href="codigo-etica.html" class="footer-link">Código de Ética</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Conecta</h4>
+                        <div class="footer-social">
+                            <a href="https://www.linkedin.com/company/syntexia/" target="_blank" class="footer-social-link">in</a>
+                            <a href="https://www.instagram.com/syntexia.ai/" target="_blank" class="footer-social-link">📷</a>
+                            <a href="https://www.facebook.com/profile.php?id=61580528732238" target="_blank" class="footer-social-link">f</a>
+                        </div>
+                        <p class="footer-email"><a href="mailto:syntexia.ai@gmail.com">syntexia.ai@gmail.com</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p class="footer-copyright">© 2025 SyntexIA. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+

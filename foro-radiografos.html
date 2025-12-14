@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Foro - ¿Debería la IA Reemplazar a los Radiógrafos? | SyntexIA">
+    <title>Foro - ¿Debería la IA Reemplazar a los Radiógrafos? | SyntexIA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header class="header">
+        <div class="container header__wrapper">
+            <a href="index.html" class="header__logo">Syntex<span class="text-primary">IA</span></a>
+            <nav class="nav">
+                <ul class="nav__list">
+                    <li><a href="index.html#origen" class="nav__link">Origen</a></li>
+                    <li><a href="index.html#servicios" class="nav__link">Servicios</a></li>
+                    <li><a href="Blog.html" class="nav__link">Blog</a></li>
+                    <li><a href="index.html#contacto" class="btn btn--primary">📅 Agenda una Reunión</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- ENCABEZADO DEL TEMA -->
+        <section style="margin-top: 4rem; margin-bottom: 3rem;">
+            <div style="background: linear-gradient(135deg, rgba(0, 255, 85, 0.1), rgba(0, 229, 255, 0.1)); border: 1px solid rgba(0, 229, 255, 0.2); border-radius: 16px; padding: 3rem; text-align: center;">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 1rem;">
+                    <span style="font-size: 2.5rem;">🏥</span>
+                    <span style="background: rgba(0, 255, 85, 0.2); padding: 0.5rem 1rem; border-radius: 20px; color: var(--tertiary); font-weight: 600;">Salud</span>
+                </div>
+                <h1 style="color: var(--text-main); font-size: 2.5rem; margin-bottom: 1rem;">¿Debería la IA Reemplazar a los Radiógrafos?</h1>
+                <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 700px; margin: 0 auto; line-height: 1.6;">
+                    Interesante discusión sobre el futuro de profesionales sanitarios con la llegada de IA en diagnósticos médicos. 
+                    Comparte tu perspectiva profesional y aprende de otros expertos en el campo.
+                </p>
+                <div style="margin-top: 2rem; display: flex; justify-content: center; gap: 3rem; font-size: 0.9rem;">
+                    <span style="color: var(--primary);"><strong>👤 Iniciado por:</strong> Equipo SyntexIA</span>
+                    <span style="color: var(--text-muted);"><strong>📅 Fecha:</strong> 14 de Diciembre, 2025</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMENTARIOS EXISTENTES -->
+        <section style="margin-bottom: 3rem;">
+            <h2 style="color: var(--text-main); font-size: 1.8rem; margin-bottom: 2rem;">💬 Comentarios de la Comunidad</h2>
+            <div id="commentsList" style="display: grid; gap: 1.5rem;">
+                <!-- Los comentarios se cargarán aquí -->
+            </div>
+        </section>
+
+        <!-- FORMULARIO PARA AGREGAR COMENTARIOS -->
+        <section style="margin-bottom: 3rem;">
+            <form class="comment-form" id="forumCommentForm" style="margin-top: 2rem;">
+                <h3 style="color: var(--text-main); font-size: 1.3rem; margin-bottom: 1.5rem;">Comparte tu Opinión</h3>
+                <div class="form-group">
+                    <label for="userName">Tu Nombre</label>
+                    <input type="text" id="userName" placeholder="Ej: Juan García" required>
+                </div>
+                <div class="form-group">
+                    <label for="userEmail">Tu Email</label>
+                    <input type="email" id="userEmail" placeholder="tu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="commentText">Tu Comentario</label>
+                    <textarea id="commentText" placeholder="Comparte tu perspectiva sobre este tema..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn" style="width: 100%;">Publicar Comentario 🚀</button>
+            </form>
+        </section>
+
+        <!-- BOTÓN VOLVER AL BLOG -->
+        <div style="text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(0, 229, 255, 0.1);">
+            <a href="Blog.html#blog-forum" class="btn btn--primary">← Volver al Foro del Blog</a>
+        </div>
+    </main>
+
+    <footer class="footer footer--premium">
+        <div class="footer-top-border"></div>
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-column footer-branding">
+                        <a href="index.html" class="footer-logo">Syntex<span class="text-primary">IA</span></a>
+                        <p class="footer-description">Transformamos organizaciones con Inteligencia Artificial ética, accesible y responsable.</p>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Soluciones</h4>
+                        <ul class="footer-links">
+                            <li><a href="index.html#servicios" class="footer-link">Asistentes Virtuales</a></li>
+                            <li><a href="index.html#servicios" class="footer-link">Automatización Ética</a></li>
+                            <li><a href="Blog.html" class="footer-link">Blog de IA</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Empresa</h4>
+                        <ul class="footer-links">
+                            <li><a href="index.html#origen" class="footer-link">Nuestro Origen</a></li>
+                            <li><a href="Blog.html" class="footer-link">Blog</a></li>
+                            <li><a href="index.html#contacto" class="footer-link">Contacto</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Legal</h4>
+                        <ul class="footer-links">
+                            <li><a href="politica-privacidad.html" class="footer-link">Política de Privacidad</a></li>
+                            <li><a href="terminos-condiciones.html" class="footer-link">Términos</a></li>
+                            <li><a href="codigo-etica.html" class="footer-link">Código de Ética</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-column-title">Conecta</h4>
+                        <div class="footer-social">
+                            <a href="https://www.linkedin.com/company/syntexia/" target="_blank" class="footer-social-link">in</a>
+                            <a href="https://www.instagram.com/syntexia.ai/" target="_blank" class="footer-social-link">📷</a>
+                            <a href="https://www.facebook.com/profile.php?id=61580528732238" target="_blank" class="footer-social-link">f</a>
+                        </div>
+                        <p class="footer-email"><a href="mailto:syntexia.ai@gmail.com">syntexia.ai@gmail.com</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p class="footer-copyright">© 2025 SyntexIA. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        class ForumThreadManager {
+            constructor(threadId, threadTitle) {
+                this.threadId = threadId;
+                this.threadTitle = threadTitle;
+                this.storageKey = `forum_${threadId}_comments`;
+                this.comments = this.loadComments();
+                this.initializeForm();
+                this.displayComments();
+            }
+
+            loadComments() {
+                const stored = localStorage.getItem(this.storageKey);
+                if (stored) {
+                    return JSON.parse(stored);
+                }
+                return [];
+            }
+
+            saveComments() {
+                localStorage.setItem(this.storageKey, JSON.stringify(this.comments));
+            }
+
+            initializeForm() {
+                const form = document.getElementById('forumCommentForm');
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+
+                    const newComment = {
+                        id: this.comments.length + 1,
+                        name: document.getElementById('userName').value,
+                        email: document.getElementById('userEmail').value,
+                        text: document.getElementById('commentText').value,
+                        timestamp: new Date().toLocaleString('es-ES'),
+                        likes: 0
+                    };
+
+                    this.comments.unshift(newComment);
+                    this.saveComments();
+                    this.displayComments();
+                    form.reset();
+                    this.showSuccessMessage('¡Tu comentario ha sido publicado! 🎉');
+                });
+            }
+
+            displayComments() {
+                const commentsList = document.getElementById('commentsList');
+                commentsList.innerHTML = '';
+
+                if (this.comments.length === 0) {
+                    commentsList.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 2rem;">Sé el primero en comentar en este tema.</p>';
+                    return;
+                }
+
+                this.comments.forEach(comment => {
+                    const commentEl = document.createElement('div');
+                    commentEl.className = 'forum-thread';
+                    commentEl.style.cssText = `
+                        background: linear-gradient(135deg, rgba(20, 25, 35, 0.9), rgba(30, 35, 50, 0.9));
+                        border: 1px solid rgba(0, 229, 255, 0.1);
+                        border-radius: 12px;
+                        padding: 1.5rem;
+                        transition: all 0.3s ease;
+                    `;
+
+                    commentEl.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: start; gap: 1rem;">
+                            <div style="flex: 1;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                    <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; color: var(--bg-dark); font-weight: bold; font-size: 0.8rem;">
+                                        ${comment.name.charAt(0).toUpperCase()}
+                                    </div>
+                                    <div>
+                                        <div style="color: var(--text-main); font-weight: 600;">${comment.name}</div>
+                                        <div style="color: var(--text-muted); font-size: 0.8rem;">${comment.timestamp}</div>
+                                    </div>
+                                </div>
+                                <p style="color: var(--text-main); line-height: 1.6; margin-top: 1rem;">${comment.text}</p>
+                                <button class="like-btn" data-id="${comment.id}" style="background: none; border: none; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: all 0.3s ease; margin-top: 1rem;">
+                                    <span>👍</span>
+                                    <span class="like-count">${comment.likes}</span>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+
+                    commentsList.appendChild(commentEl);
+
+                    commentEl.querySelector('.like-btn').addEventListener('click', () => {
+                        comment.likes++;
+                        this.saveComments();
+                        this.displayComments();
+                    });
+                });
+            }
+
+            showSuccessMessage(message) {
+                const msgEl = document.createElement('div');
+                msgEl.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: linear-gradient(135deg, var(--primary), var(--gold));
+                    color: var(--bg-dark);
+                    padding: 1rem 2rem;
+                    border-radius: 8px;
+                    font-weight: 600;
+                    z-index: 1000;
+                    animation: slideInRight 0.3s ease;
+                    box-shadow: 0 8px 24px rgba(0, 229, 255, 0.3);
+                `;
+                msgEl.textContent = message;
+                document.body.appendChild(msgEl);
+
+                setTimeout(() => {
+                    msgEl.style.opacity = '0';
+                    msgEl.style.transition = 'opacity 0.3s ease';
+                    setTimeout(() => msgEl.remove(), 300);
+                }, 3000);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            new ForumThreadManager('radiografos', '¿Debería la IA Reemplazar a los Radiógrafos?');
+        });
+    </script>
+
+    <style>
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .like-btn:hover {
+            color: var(--primary) !important;
+            transform: scale(1.1);
+        }
+    </style>
+</body>
+</html>
